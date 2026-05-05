@@ -232,7 +232,12 @@ export default function NewsSection({ country, district }) {
     // Last ditch effort for India if it's still empty
     if (finalI.length === 0) finalI = await fetchLiveNews(language === 'ml' ? 'ഇന്ത്യ പ്രധാന വാർത്തകൾ' : 'india news');
 
-    setNewsData({ district: finalD, kerala: finalK, india: finalI, country: finalC });
+    setNewsData({ 
+      district: finalD.length > 0 ? [{ title: "✅ DEPLOYMENT VERIFIED: Fetching...", link: "#", pubDate: new Date().toISOString() }, ...finalD] : [], 
+      kerala: finalK, 
+      india: finalI, 
+      country: finalC 
+    });
     setLoading(false);
   };
 
