@@ -1,6 +1,9 @@
-import { Newspaper, ExternalLink, Calendar, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { Newspaper, ExternalLink, Calendar } from 'lucide-react';
 
 export default function NewsSection() {
+  const [language, setLanguage] = useState('en'); // 'en' or 'ml'
+
   const mockNews = [
     { id: 1, title: 'Kerala prepares for upcoming monsoon season with new protocols', tag: 'Kerala', time: '2h ago' },
     { id: 2, title: 'New air travel regulations announced for Gulf-India corridor', tag: 'Gulf', time: '4h ago' },
@@ -18,13 +21,37 @@ export default function NewsSection() {
             <Newspaper className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h3 className="text-2xl font-black tracking-tight">Daily News</h3>
+            <h3 className="text-2xl font-black tracking-tight">Top News</h3>
             <p className="text-[10px] font-black text-brand uppercase tracking-widest mt-1">Source: Manorama RSS</p>
           </div>
         </div>
-        <button className="group text-brand text-sm font-black flex items-center gap-2 hover:gap-3 transition-all uppercase tracking-widest">
-          View All <ArrowRight className="w-4 h-4" />
-        </button>
+        
+        {/* Language Switch - Animated Apple Style Pill */}
+        <div className="relative flex bg-brand/5 dark:bg-emerald-900/30 p-1 rounded-full border border-brand/10 w-28 h-12">
+          {/* Animated Background Slider */}
+          <div 
+            className={`absolute top-1 bottom-1 w-[calc(50%-4px)] bg-brand rounded-full transition-all duration-300 ease-in-out shadow-lg shadow-brand/30 ${
+              language === 'en' ? 'left-1' : 'left-[calc(50%+3px)]'
+            }`}
+          />
+          
+          <button 
+            onClick={() => setLanguage('en')}
+            className={`relative z-10 flex-1 flex items-center justify-center text-xl font-black transition-colors duration-300 ${
+              language === 'en' ? 'text-white' : 'text-brand opacity-40 hover:opacity-100'
+            }`}
+          >
+            A
+          </button>
+          <button 
+            onClick={() => setLanguage('ml')}
+            className={`relative z-10 flex-1 flex items-center justify-center text-xl font-black transition-colors duration-300 ${
+              language === 'ml' ? 'text-white' : 'text-brand opacity-40 hover:opacity-100'
+            }`}
+          >
+            <span className="mb-0.5">അ</span>
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
