@@ -36,6 +36,11 @@ html, body {
   @apply m-0 p-0 w-full overflow-x-hidden;
   font-family: var(--font-dm-sans);
   background-color: var(--bg-app);
+  font-size: 14px; /* Slightly smaller base for tiny phones */
+}
+
+@media (min-width: 640px) {
+  html, body { font-size: 16px; }
 }
 
 .app-container {
@@ -45,7 +50,7 @@ html, body {
 }
 
 .glass {
-  @apply rounded-3xl p-6 md:p-8 border transition-all duration-500;
+  @apply rounded-2xl sm:rounded-3xl p-4 sm:p-8 border transition-all duration-500;
   background-color: var(--glass-bg);
   border-color: var(--glass-border);
   color: var(--text-main);
@@ -53,14 +58,14 @@ html, body {
 }
 
 .input-field {
-  @apply w-full border rounded-2xl px-5 py-4 font-black transition-all outline-none;
+  @apply w-full border rounded-xl sm:rounded-2xl px-4 py-3 sm:py-4 font-black transition-all outline-none;
   background-color: var(--input-bg);
   border-color: var(--glass-border);
   color: var(--text-main);
 }
 
 .dropdown-card {
-  @apply absolute top-full left-0 w-full mt-3 border rounded-3xl shadow-2xl z-[110] max-h-80 overflow-y-auto p-2;
+  @apply absolute top-full left-0 w-full mt-2 border rounded-2xl sm:rounded-3xl shadow-2xl z-[110] max-h-60 sm:max-h-80 overflow-y-auto p-2;
   background-color: var(--surface-1);
   border-color: var(--glass-border);
 }
@@ -72,13 +77,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .text-location {
-  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  font-size: clamp(1.1rem, 5vw, 1.75rem);
   line-height: 1.1;
   @apply font-black tracking-tighter break-words;
 }
 
 .text-muted {
-  @apply font-black uppercase tracking-widest text-[9px];
+  @apply font-black uppercase tracking-widest text-[8px] sm:text-[9px];
   color: var(--text-secondary);
 }
 
@@ -87,8 +92,24 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-thumb { @apply bg-brand/20 rounded-full; }
+
+/* Aesthetic Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
 
 .animate-spin-slow {
   animation: spin 8s linear infinite;

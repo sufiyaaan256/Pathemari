@@ -52,21 +52,21 @@ function App() {
 
       <header className={`fixed top-0 left-0 right-0 z-[200] transition-all duration-700 ${
         scrolled 
-          ? 'py-3 bg-white/20 dark:bg-emerald-950/30 backdrop-blur-3xl shadow-xl shadow-brand/5 border-b border-brand/5' 
-          : 'py-6 bg-transparent border-b border-transparent'
+          ? 'py-2 sm:py-3 bg-white/20 dark:bg-emerald-950/30 backdrop-blur-3xl shadow-xl shadow-brand/5 border-b border-brand/5' 
+          : 'py-4 sm:py-6 bg-transparent border-b border-transparent'
       }`}>
-        <div className="container mx-auto px-6 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="bg-brand p-2 rounded-xl shadow-lg shadow-brand/20">
-              <Leaf className="w-6 h-6 text-white" />
+        <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-4 animate-fade-in-up">
+            <div className="bg-brand p-1.5 sm:p-2 rounded-xl shadow-lg shadow-brand/20">
+              <Leaf className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-black leading-none tracking-tight">Pravasi</h1>
-              <p className="text-[10px] font-black text-brand uppercase tracking-[0.2em] mt-1">Dashboard</p>
+              <h1 className="text-xl sm:text-2xl font-black leading-none tracking-tight">Pravasi</h1>
+              <p className="text-[9px] sm:text-[10px] font-black text-brand uppercase tracking-[0.1em] mt-0.5">Dashboard</p>
             </div>
           </div>
           
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 sm:gap-6 animate-fade-in-up delay-100">
             <div className="hidden lg:flex items-center gap-6">
               <div className="flex flex-col items-end">
                 <span className="text-muted tracking-[0.3em] font-black">{location.country.name}</span>
@@ -81,7 +81,7 @@ function App() {
 
             <button 
               onClick={() => setIsDarkMode(!isDarkMode)}
-              className="p-3 bg-brand/5 dark:bg-emerald-900/40 border border-brand/10 rounded-2xl shadow-sm text-brand transition-all active:scale-90"
+              className="p-2 sm:p-3 bg-brand/5 dark:bg-emerald-900/40 border border-brand/10 rounded-xl shadow-sm text-brand transition-all active:scale-90"
             >
               {isDarkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
@@ -89,21 +89,23 @@ function App() {
         </div>
       </header>
 
-      <main className="container mx-auto px-6 pt-44 pb-20 relative z-10 flex-1">
+      <main className="container mx-auto px-4 sm:px-6 pt-32 sm:pt-44 pb-20 relative z-10 flex-1">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-20">
-            <div className="mb-12">
-              <h2 className="text-5xl md:text-8xl font-black mb-4 leading-tight tracking-tighter">
-                Swagatham, <span className="text-brand">Pravasi!</span>
+          <div className="mb-12 sm:mb-20">
+            <div className="mb-8 sm:mb-12">
+              <h2 className="text-[clamp(1.5rem,8.5vw,6rem)] font-black mb-4 leading-[1.1] tracking-tight animate-fade-in-up delay-200">
+                <span className="whitespace-nowrap tracking-tighter inline-block">Swagatham,</span> <br className="sm:hidden" /> <span className="text-brand">Pravasi!</span>
               </h2>
-              <p className="opacity-low font-bold text-xl md:text-3xl tracking-tight max-w-4xl leading-relaxed">
+              <p className="opacity-low font-bold text-[clamp(0.875rem,3.5vw,1.875rem)] tracking-tight max-w-4xl leading-relaxed animate-fade-in-up delay-300">
                 Your essential daily pulse, bridging the distance from <span className="text-brand underline decoration-brand/20 underline-offset-8">global horizons</span> to the heart of <span className="text-brand underline decoration-brand/20 underline-offset-8">God's Own Country.</span>
               </p>
             </div>
-            <LocationPicker onLocationChange={setLocation} />
+            <div className="animate-fade-in-up delay-400">
+              <LocationPicker onLocationChange={setLocation} />
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-stretch">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-8 items-stretch animate-fade-in-up delay-400">
             <div className="xl:col-span-4 h-full">
               <RateCard country={location.country} />
             </div>
@@ -117,8 +119,8 @@ function App() {
         </div>
       </main>
 
-      <footer className="container mx-auto px-6 py-12 shrink-0 relative z-10">
-        <div className="border-t border-brand/10 pt-10 flex flex-col md:flex-row justify-between items-center opacity-low">
+      <footer className="container mx-auto px-4 sm:px-6 py-12 shrink-0 relative z-10">
+        <div className="border-t border-brand/10 pt-10 flex flex-col md:flex-row justify-between items-center opacity-low gap-6">
           <div className="flex items-center gap-3">
             <Leaf className="w-4 h-4" />
             <span className="text-xs font-bold uppercase tracking-widest italic tracking-[0.3em]">Pravasi v2.1 Ultimate</span>
