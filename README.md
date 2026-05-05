@@ -1,16 +1,42 @@
-# React + Vite
+# Pravasi Dashboard 🌴
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A premium, real-time dashboard designed for the global Malayali diaspora (Pravasis). Stay connected to the pulse of home, no matter where you are in the world.
 
-Currently, two official plugins are available:
+![Pravasi Dashboard](https://raw.githubusercontent.com/placeholder-path/pravasi.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- **🌍 Global Presence**: Specialized support for Gulf countries (UAE, Saudi, Qatar, etc.) and international hubs (UK, USA, Canada, Australia).
+- **🌦️ Dual Weather**: Real-time weather comparison between your current residence and your Kerala hometown.
+- **💹 Live Exchange Rates**: Instant currency conversion from local currency to INR using mid-market rates.
+- **📰 Kerala News**: Stay updated with the latest headlines curated for the Malayali community.
+- **🌓 Adaptive Theming**: Sophisticated emerald-themed light and dark modes with glassmorphism aesthetics.
+- **⚓ Persistent Choice**: Remembers your country and district preferences across sessions.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+- **Framework**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **APIs**: 
+  - Weather: [Open-Meteo](https://open-meteo.com/)
+  - Currency: [ExchangeRate-API](https://www.exchangerate-api.com/)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Getting Started
+
+1. **Clone the repo**:
+   ```bash
+   git clone https://github.com/yourusername/pravasi.git
+   ```
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+3. **Run locally**:
+   ```bash
+   npm run dev
+   ```
+
+## 📜 License
+
+MIT License. Built for the global Malayali community.
