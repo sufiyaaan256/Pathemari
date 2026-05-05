@@ -147,14 +147,13 @@ export default function NewsSection({ country, district }) {
 
   const fetchFromNewsData = async (query) => {
     try {
-      const rawUrl = `https://newsdata.io/api/1/latest?apikey=${NEWSDATA_API_KEY}&q=${encodeURIComponent(query)}&language=${language === 'ml' ? 'malayalam' : 'english'}&timezone=Asia/Kolkata`;
-      
-      // Use a proxy for the direct API call as well, as Vercel deployments often face stricter CORS blocks
+      const lang = language === 'ml' ? 'ml' : 'en';
+      const rawUrl = `https://newsdata.io/api/1/latest?apikey=${NEWSDATA_API_KEY}&q=${encodeURIComponent(query)}&language=${lang}&timezone=Asia/Kolkata`;
       const response = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(rawUrl)}`);
       const data = await response.json();
       const parsedData = typeof data.contents === 'string' ? JSON.parse(data.contents) : data;
       
-      if (parsedData.status === "success" && parsedData.results) {
+      if (parsedData.status === "success" && parsedData.results && parsedData.results.length > 0) {
         return parsedData.results.map(item => ({
           title: item.title,
           link: item.link,
@@ -179,7 +178,7 @@ export default function NewsSection({ country, district }) {
       const response = await fetchWithTimeout(`${proxyBase}${encodeURIComponent(cleanUrl)}`, {}, 6000);
       if (proxyBase.includes('rss2json')) {
         const data = await response.json();
-        if (data.status !== 'ok') throw new Error('rss2json failed');
+        if (data.status !== 'ok' || !data.items) throw new Error('rss2json failed');
         return data.items.map(i => ({
           title: i.title.split(' - ')[0],
           link: i.link,
@@ -199,12 +198,11 @@ export default function NewsSection({ country, district }) {
     };
 
     try {
-      const results = await Promise.any([
+      return await Promise.any([
         fetchFromProxy(`https://corsproxy.io/?`),
         fetchFromProxy(`https://api.rss2json.com/v1/api.json?rss_url=`),
         fetchFromProxy(`https://api.allorigins.win/get?url=`)
       ]);
-      return results.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate)).slice(0, 10);
     } catch (e) {
       return [];
     }
@@ -214,11 +212,10 @@ export default function NewsSection({ country, district }) {
     setLoading(true);
     
     const districtQuery = language === 'ml' ? `${district}` : `${district} Kerala`;
-    const keralaQuery = `Kerala`;
-    const indiaQuery = `India`;
-    const worldQuery = `${country.name}`;
+    const keralaQuery = language === 'ml' ? `കേരളം` : `Kerala`;
+    const indiaQuery = language === 'ml' ? `ഇന്ത്യ` : `India`;
+    const worldQuery = language === 'ml' ? `${country.name}` : `${country.name}`;
 
-    // Try NewsData API for ALL rows first (including Districts)
     const [dNews, kNews, iNews, cNews] = await Promise.all([
       fetchFromNewsData(districtQuery),
       fetchFromNewsData(keralaQuery),
@@ -226,11 +223,10 @@ export default function NewsSection({ country, district }) {
       fetchFromNewsData(worldQuery)
     ]);
 
-    // Apply high-precision RSS fallbacks if the API returns no results for a specific query
     let finalD = dNews.length > 0 ? dNews : await fetchLiveNews(language === 'ml' ? `${district} കേരളം വാർത്ത` : `${district} kerala news`);
     let finalK = kNews.length > 0 ? kNews : await fetchLiveNews(language === 'ml' ? 'കേരളം' : 'kerala top news');
     let finalI = iNews.length > 0 ? iNews : await fetchLiveNews("", true);
-    let finalC = cNews.length > 0 ? cNews : await fetchLiveNews(country.name + " latest news");
+    let finalC = cNews.length > 0 ? cNews : await fetchLiveNews(language === 'ml' ? `${country.name} വാർത്ത` : `${country.name} latest news`);
 
     setNewsData({ district: finalD, kerala: finalK, india: finalI, country: finalC });
     setLoading(false);
