@@ -245,14 +245,10 @@ export default function NewsSection({ country, district }) {
             <Newspaper className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h3 className="text-2xl font-black tracking-tight">
-              {language === 'ml' ? 'പ്രധാന വാർത്തകൾ' : 'Top News'}
-            </h3>
+            <h3 className="text-2xl font-black tracking-tight">Top News</h3>
             <div className="flex items-center gap-2 mt-1">
               <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <p className="text-[10px] font-black text-brand uppercase tracking-widest">
-                {language === 'ml' ? 'ലൈവ് ന്യൂസ്റൂം' : 'Live Newsroom'}
-              </p>
+              <p className="text-[10px] font-black text-brand uppercase tracking-widest">Live Newsroom</p>
             </div>
           </div>
         </div>
@@ -271,25 +267,25 @@ export default function NewsSection({ country, district }) {
 
       <div className="space-y-12">
         <NewsRow 
-          title={language === 'ml' ? DISTRICT_ML[district] : `${district} Pulse`} 
+          title={`${district} Pulse`} 
           items={newsData.district} 
           loading={loading} 
           defaultUrl={DISTRICT_URLS[district] || 'https://www.onmanorama.com/news/kerala.html'} 
         />
         <NewsRow 
-          title={language === 'ml' ? CATEGORY_ML['Kerala'] : 'Kerala Highlights'} 
+          title="Kerala Highlights" 
           items={newsData.kerala} 
           loading={loading} 
           defaultUrl="https://www.onmanorama.com/news/kerala.html" 
         />
         <NewsRow 
-          title={language === 'ml' ? CATEGORY_ML['India'] : 'India Bulletin'} 
+          title="India Bulletin" 
           items={newsData.india} 
           loading={loading} 
           defaultUrl="https://www.onmanorama.com/news/india.html" 
         />
         <NewsRow 
-          title={language === 'ml' ? (country.name === 'UAE' ? 'യു.എ.ഇ' : CATEGORY_ML['World']) : `${country.name} & World`} 
+          title={`${country.name} & World`} 
           items={newsData.country} 
           loading={loading} 
           defaultUrl="https://www.onmanorama.com/news/world.html" 
