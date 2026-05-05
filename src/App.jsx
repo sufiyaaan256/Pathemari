@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import RateCard from './components/RateCard';
 import WeatherWidget from './components/WeatherWidget';
 import NewsSection from './components/NewsSection';
+import LiveNews from './components/LiveNews';
 import Footer from './components/Footer';
 
 function App() {
@@ -70,6 +71,11 @@ function App() {
             <div className="xl:col-span-8 h-full">
               <WeatherWidget country={location.country} district={location.district} />
             </div>
+            
+            <div className="xl:col-span-12 mt-4">
+              <LiveNews />
+            </div>
+
             <div className="xl:col-span-12">
               <NewsSection 
                 country={location.country} 
