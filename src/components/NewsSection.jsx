@@ -147,12 +147,15 @@ export default function NewsSection({ country, district }) {
 
   const fetchFromNewsData = async (query) => {
     try {
-      const url = `https://newsdata.io/api/1/latest?apikey=${NEWSDATA_API_KEY}&q=${encodeURIComponent(query)}&language=${language === 'ml' ? 'malayalam' : 'english'}&timezone=Asia/Kolkata`;
-      const response = await fetchWithTimeout(url);
-      const data = await response.json();
+      const rawUrl = `https://newsdata.io/api/1/latest?apikey=${NEWSDATA_API_KEY}&q=${encodeURIComponent(query)}&language=${language === 'ml' ? 'malayalam' : 'english'}&timezone=Asia/Kolkata`;
       
-      if (data.status === "success" && data.results) {
-        return data.results.map(item => ({
+      // Use a proxy for the direct API call as well, as Vercel deployments often face stricter CORS blocks
+      const response = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(rawUrl)}`);
+      const data = await response.json();
+      const parsedData = typeof data.contents === 'string' ? JSON.parse(data.contents) : data;
+      
+      if (parsedData.status === "success" && parsedData.results) {
+        return parsedData.results.map(item => ({
           title: item.title,
           link: item.link,
           pubDate: item.pubDate
