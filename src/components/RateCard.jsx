@@ -15,7 +15,7 @@ export default function RateCard({ country }) {
       const data = await response.json();
       if (data.rates && data.rates.INR) {
         setRate(data.rates.INR);
-        setLastUpdated(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+        setLastUpdated(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hour12: false }));
       }
     } catch (err) {
       setRate(22.45);
