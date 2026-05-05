@@ -29,8 +29,8 @@ export default function RateCard({ country }) {
   }, [country.currency]);
 
   const convertedValue = rate 
-    ? (isReverse ? (amount / rate) : (amount * rate)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) 
-    : '0.00';
+    ? (isReverse ? (amount / rate) : (amount * rate)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 3 }) 
+    : '0.000';
 
   return (
     <div className="glass h-full">
@@ -60,7 +60,7 @@ export default function RateCard({ country }) {
           <div className="text-muted mb-2">1 {country.currencyName} equals</div>
           <div className="flex items-baseline gap-2">
             <span className="text-5xl font-black tracking-tighter">
-              {rate ? rate.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '...'}
+              {rate ? rate.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 3 }) : '...'}
             </span>
             <span className="text-xl font-bold opacity-40">INR</span>
           </div>
@@ -96,9 +96,12 @@ export default function RateCard({ country }) {
             </div>
 
             <div className="flex justify-center -my-2 relative z-10">
-              <div className="bg-white dark:bg-emerald-900 border border-brand/10 p-2 rounded-full shadow-md text-brand">
+              <button 
+                onClick={() => setIsReverse(!isReverse)}
+                className="bg-white dark:bg-emerald-900 border border-brand/10 p-2 rounded-full shadow-md text-brand hover:bg-brand hover:text-white transition-all active:scale-90"
+              >
                 <ArrowRightLeft className="w-4 h-4 rotate-90" />
-              </div>
+              </button>
             </div>
 
             <div className="w-full bg-brand/5 border border-brand/20 rounded-2xl px-5 py-4 flex items-center justify-between">
