@@ -17,7 +17,7 @@
   --glass-border: #d1fae5;
   --text-main: #064e3b;
   --text-secondary: rgba(6, 78, 59, 0.6);
-  --surface-1: #ffffff;
+  --surface-1: #f9fefb;
   --input-bg: #ffffff;
 }
 
@@ -65,7 +65,7 @@ html, body {
 }
 
 .dropdown-card {
-  @apply absolute top-full left-0 w-full mt-2 border rounded-2xl sm:rounded-3xl shadow-2xl z-[110] max-h-60 sm:max-h-80 overflow-y-auto p-2;
+  @apply absolute top-full left-0 w-full mt-2 border rounded-2xl sm:rounded-3xl shadow-2xl z-[999]! max-h-60 sm:max-h-80 overflow-y-auto p-2;
   background-color: var(--surface-1);
   border-color: var(--glass-border);
 }

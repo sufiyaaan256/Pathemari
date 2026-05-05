@@ -6,6 +6,7 @@ export default function RateCard({ country }) {
   const [rate, setRate] = useState(null);
   const [loading, setLoading] = useState(true);
   const [lastUpdated, setLastUpdated] = useState(null);
+  const [isReverse, setIsReverse] = useState(false);
 
   const fetchRate = async () => {
     setLoading(true);
@@ -26,6 +27,10 @@ export default function RateCard({ country }) {
   useEffect(() => {
     fetchRate();
   }, [country.currency]);
+
+  const convertedValue = rate 
+    ? (isReverse ? (amount / rate) : (amount * rate)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) 
+    : '0.00';
 
   return (
     <div className="glass h-full">
@@ -52,7 +57,7 @@ export default function RateCard({ country }) {
 
       <div className="flex-1 flex flex-col gap-6">
         <div className="p-6 bg-brand/5 rounded-3xl border border-brand/5">
-          <div className="text-muted mb-2">1 {country.name} {country.currency} equals</div>
+          <div className="text-muted mb-2">1 {country.currencyName} equals</div>
           <div className="flex items-baseline gap-2">
             <span className="text-5xl font-black tracking-tighter">
               {rate ? rate.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '...'}
@@ -65,7 +70,15 @@ export default function RateCard({ country }) {
         </div>
 
         <div className="space-y-4">
-          <label className="text-muted mb-2 block ml-1">Converter</label>
+          <div className="flex items-center justify-between mb-2 block ml-1">
+            <label className="text-muted">Converter</label>
+            <button 
+              onClick={() => setIsReverse(!isReverse)}
+              className="text-[10px] font-black uppercase tracking-widest text-brand bg-brand/10 px-2 py-1 rounded-md hover:bg-brand hover:text-white transition-all"
+            >
+              Flip Direction
+            </button>
+          </div>
           
           <div className="space-y-2">
             <div className="relative">
@@ -77,8 +90,8 @@ export default function RateCard({ country }) {
                 placeholder="0.00"
               />
               <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2 bg-brand/10 px-3 py-1.5 rounded-xl border border-brand/10">
-                <span className="text-lg">{country.flag}</span>
-                <span className="font-black text-brand text-sm">{country.currency}</span>
+                <span className="text-lg">{isReverse ? '🇮🇳' : country.flag}</span>
+                <span className="font-black text-brand text-sm">{isReverse ? 'INR' : country.currency}</span>
               </div>
             </div>
 
@@ -90,11 +103,11 @@ export default function RateCard({ country }) {
 
             <div className="w-full bg-brand/5 border border-brand/20 rounded-2xl px-5 py-4 flex items-center justify-between">
               <span className="text-2xl font-black tracking-tight">
-                {rate ? (amount * rate).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00'}
+                {convertedValue}
               </span>
               <div className="flex items-center gap-2 bg-white dark:bg-brand/10 px-3 py-1.5 rounded-xl border border-brand/10">
-                <span className="text-lg">🇮🇳</span>
-                <span className="font-black text-brand text-sm">INR</span>
+                <span className="text-lg">{isReverse ? country.flag : '🇮🇳'}</span>
+                <span className="font-black text-brand text-sm">{isReverse ? country.currency : 'INR'}</span>
               </div>
             </div>
           </div>

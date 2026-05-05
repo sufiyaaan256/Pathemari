@@ -7,7 +7,7 @@ import { Leaf, Sun, Moon } from 'lucide-react';
 
 function App() {
   const [location, setLocation] = useState({
-    country: JSON.parse(localStorage.getItem('gulfMalayali_country')) || { id: 'uae', name: 'UAE', flag: '🇦🇪', currency: 'AED', cities: ['Dubai'], timezone: 'Asia/Dubai', coords: { lat: 25.2048, lon: 55.2708 } },
+    country: JSON.parse(localStorage.getItem('gulfMalayali_country')) || { id: 'uae', name: 'UAE', flag: '🇦🇪', currency: 'AED', currencyName: 'UAE Dirham', cities: ['Dubai'], timezone: 'Asia/Dubai', coords: { lat: 25.2048, lon: 55.2708 } },
     district: localStorage.getItem('gulfMalayali_district') || 'Thrissur'
   });
 
@@ -67,13 +67,13 @@ function App() {
           </div>
           
           <div className="flex items-center gap-4 sm:gap-6 animate-fade-in-up delay-100">
-            <div className="hidden lg:flex items-center gap-6">
+            <div className="flex items-center gap-3 sm:gap-6">
               <div className="flex flex-col items-end">
-                <span className="text-muted tracking-[0.3em] font-black">{location.country.name}</span>
-                <span className="text-sm font-black tabular-nums">{times.abroad}</span>
+                <span className="text-muted tracking-[0.3em] font-black hidden lg:inline">{location.country.name}</span>
+                <span className="text-sm font-black tabular-nums hidden lg:inline">{times.abroad}</span>
               </div>
-              <div className="w-px h-8 bg-brand/10" />
-              <div className="flex flex-col items-start">
+              <div className="w-px h-8 bg-brand/10 hidden lg:block" />
+              <div className="flex flex-col items-center lg:items-start">
                 <span className="text-muted tracking-[0.3em] font-black">Kerala</span>
                 <span className="text-sm font-black tabular-nums">{times.kerala}</span>
               </div>
@@ -81,9 +81,13 @@ function App() {
 
             <button 
               onClick={() => setIsDarkMode(!isDarkMode)}
-              className="p-2 sm:p-3 bg-brand/5 dark:bg-emerald-900/40 border border-brand/10 rounded-xl shadow-sm text-brand transition-all active:scale-90"
+              className={`p-2.5 sm:p-3 rounded-xl shadow-lg transition-all active:scale-90 flex items-center justify-center border-2 ${
+                isDarkMode 
+                  ? 'bg-emerald-900/40 border-brand/30 text-amber-400' 
+                  : 'bg-emerald-50 border-brand/20 shadow-brand/10 text-brand'
+              }`}
             >
-              {isDarkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+              {isDarkMode ? <Sun className="w-5 h-5 animate-pulse" /> : <Moon className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -100,7 +104,7 @@ function App() {
                 Your essential daily pulse, bridging the distance from <span className="text-brand underline decoration-brand/20 underline-offset-8">global horizons</span> to the heart of <span className="text-brand underline decoration-brand/20 underline-offset-8">God's Own Country.</span>
               </p>
             </div>
-            <div className="animate-fade-in-up delay-400">
+            <div className="relative z-[400] animate-fade-in-up delay-400">
               <LocationPicker onLocationChange={setLocation} />
             </div>
           </div>

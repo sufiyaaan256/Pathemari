@@ -26,7 +26,7 @@ export default function LocationPicker({ onLocationChange }) {
   }, []);
 
   return (
-    <div className="flex flex-col md:flex-row gap-6 mb-12 relative z-[100]">
+    <div className="flex flex-col md:flex-row gap-6 mb-12 relative z-[210]">
       <div className="relative flex-1" ref={countryRef}>
         <label className="text-muted mb-2 ml-1 block">Residence</label>
         <button 
