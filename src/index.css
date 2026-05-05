@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 @theme {
   --color-brand: #059669;
   --color-brand-dark: #064e3b;
@@ -67,6 +66,7 @@ html, body {
   border-color: var(--glass-border);
   color: var(--text-main);
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 @media (min-width: 640px) {
@@ -177,10 +177,10 @@ h1, h2, h3, h4, h5, h6 {
 .delay-400 { animation-delay: 400ms; }
 
 .animate-spin-slow {
-  animation: spin 8s linear infinite;
+  animation: slowSpin 8s linear infinite;
 }
 
-@keyframes spin {
+@keyframes slowSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
