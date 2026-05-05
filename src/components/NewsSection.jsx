@@ -146,22 +146,25 @@ export default function NewsSection({ country, district }) {
   };
 
   const fetchFromNewsData = async (query) => {
-    try {
-      const lang = language === 'ml' ? 'ml' : 'en';
-      const rawUrl = `https://newsdata.io/api/1/latest?apikey=${NEWSDATA_API_KEY}&q=${encodeURIComponent(query)}&language=${lang}&timezone=Asia/Kolkata`;
-      const response = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(rawUrl)}`);
+    const lang = language === 'ml' ? 'ml' : 'en';
+    const rawUrl = `https://newsdata.io/api/1/latest?apikey=${NEWSDATA_API_KEY}&q=${encodeURIComponent(query)}&language=${lang}`;
+    
+    const tryProxy = async (proxyUrl) => {
+      const response = await fetchWithTimeout(`${proxyUrl}${encodeURIComponent(rawUrl)}`);
       const data = await response.json();
       const parsedData = typeof data.contents === 'string' ? JSON.parse(data.contents) : data;
-      
-      if (parsedData.status === "success" && parsedData.results && parsedData.results.length > 0) {
-        return parsedData.results.map(item => ({
-          title: item.title,
-          link: item.link,
-          pubDate: item.pubDate
-        }));
-      }
-    } catch (e) {}
-    return [];
+      if (parsedData.status === "success" && parsedData.results?.length > 0) return parsedData.results;
+      throw new Error('No results');
+    };
+
+    try {
+      return await Promise.any([
+        tryProxy(`https://api.allorigins.win/get?url=`),
+        tryProxy(`https://corsproxy.io/?`)
+      ]);
+    } catch (e) {
+      return [];
+    }
   };
 
   const fetchLiveNews = async (query, isTopLevel = false) => {
@@ -179,18 +182,14 @@ export default function NewsSection({ country, district }) {
       if (proxyBase.includes('rss2json')) {
         const data = await response.json();
         if (data.status !== 'ok' || !data.items) throw new Error('rss2json failed');
-        return data.items.map(i => ({
-          title: i.title.split(' - ')[0],
-          link: i.link,
-          pubDate: i.pubDate
-        }));
+        return data.items;
       } else {
         const text = await response.text();
         const xml = new DOMParser().parseFromString(text, "text/xml");
         const items = Array.from(xml.querySelectorAll("item"));
         if (items.length === 0) throw new Error('Empty XML');
         return items.map(i => ({
-          title: i.querySelector("title")?.textContent.split(' - ')[0] || "",
+          title: i.querySelector("title")?.textContent || "",
           link: i.querySelector("link")?.textContent || "",
           pubDate: i.querySelector("pubDate")?.textContent || ""
         }));
@@ -198,11 +197,12 @@ export default function NewsSection({ country, district }) {
     };
 
     try {
-      return await Promise.any([
-        fetchFromProxy(`https://corsproxy.io/?`),
+      const items = await Promise.any([
         fetchFromProxy(`https://api.rss2json.com/v1/api.json?rss_url=`),
+        fetchFromProxy(`https://corsproxy.io/?`),
         fetchFromProxy(`https://api.allorigins.win/get?url=`)
       ]);
+      return items.map(i => ({ ...i, title: i.title.split(' - ')[0] })).slice(0, 10);
     } catch (e) {
       return [];
     }
@@ -211,22 +211,26 @@ export default function NewsSection({ country, district }) {
   const fetchNews = async () => {
     setLoading(true);
     
-    const districtQuery = language === 'ml' ? `${district}` : `${district} Kerala`;
-    const keralaQuery = language === 'ml' ? `കേരളം` : `Kerala`;
-    const indiaQuery = language === 'ml' ? `ഇന്ത്യ` : `India`;
-    const worldQuery = language === 'ml' ? `${country.name}` : `${country.name}`;
-
-    const [dNews, kNews, iNews, cNews] = await Promise.all([
-      fetchFromNewsData(districtQuery),
-      fetchFromNewsData(keralaQuery),
-      fetchFromNewsData(indiaQuery),
-      fetchFromNewsData(worldQuery)
+    // Attempt API fetching for all
+    const results = await Promise.all([
+      fetchFromNewsData(language === 'ml' ? `${district}` : `${district} Kerala`),
+      fetchFromNewsData(language === 'ml' ? `കേരളം` : `Kerala`),
+      fetchFromNewsData(language === 'ml' ? `ഇന്ത്യ` : `India`),
+      fetchFromNewsData(language === 'ml' ? `${country.name}` : `${country.name}`)
     ]);
 
-    let finalD = dNews.length > 0 ? dNews : await fetchLiveNews(language === 'ml' ? `${district} കേരളം വാർത്ത` : `${district} kerala news`);
-    let finalK = kNews.length > 0 ? kNews : await fetchLiveNews(language === 'ml' ? 'കേരളം' : 'kerala top news');
-    let finalI = iNews.length > 0 ? iNews : await fetchLiveNews("", true);
-    let finalC = cNews.length > 0 ? cNews : await fetchLiveNews(language === 'ml' ? `${country.name} വാർത്ത` : `${country.name} latest news`);
+    const [dAPI, kAPI, iAPI, cAPI] = results;
+
+    // Aggressive Fallbacks
+    let finalD = dAPI.length > 0 ? dAPI : await fetchLiveNews(language === 'ml' ? `${district} കേരളം` : `${district} kerala news`);
+    let finalK = kAPI.length > 0 ? kAPI : await fetchLiveNews(language === 'ml' ? 'കേരളം' : 'kerala top news');
+    let finalI = iAPI.length > 0 ? iAPI : await fetchLiveNews("", true);
+    
+    // Special fallback for World row using country name
+    let finalC = cAPI.length > 0 ? cAPI : await fetchLiveNews(language === 'ml' ? `${country.name} വാർത്ത` : `${country.name} latest news`);
+    
+    // Last ditch effort for India if it's still empty
+    if (finalI.length === 0) finalI = await fetchLiveNews(language === 'ml' ? 'ഇന്ത്യ പ്രധാന വാർത്തകൾ' : 'india news');
 
     setNewsData({ district: finalD, kerala: finalK, india: finalI, country: finalC });
     setLoading(false);
