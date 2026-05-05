@@ -50,7 +50,7 @@ const NewsCard = ({ news, defaultUrl }) => {
   const isUltraFresh = diffMinutes <= 180;
 
   return (
-    <a 
+    <a
       href={news.link || defaultUrl}
       target="_blank"
       rel="noopener noreferrer"
@@ -61,9 +61,9 @@ const NewsCard = ({ news, defaultUrl }) => {
           <div className="flex items-center gap-1.5 text-[11px] font-black text-brand tracking-widest">
             <Clock className="w-3.5 h-3.5 opacity-40" />
             <span className="opacity-80">
-              {diffMinutes < 60 ? `${Math.floor(diffMinutes)}m ago` : 
-               diffMinutes < 1440 ? `${Math.floor(diffMinutes/60)}h ago` : 
-               publishTime.toLocaleDateString([], { month: 'short', day: 'numeric' })}
+              {diffMinutes < 60 ? `${Math.floor(diffMinutes)}m ago` :
+                diffMinutes < 1440 ? `${Math.floor(diffMinutes / 60)}h ago` :
+                  publishTime.toLocaleDateString([], { month: 'short', day: 'numeric' })}
             </span>
           </div>
           {isUltraFresh && (
@@ -108,7 +108,7 @@ const NewsRow = ({ title, items, defaultUrl, loading }) => (
           {items.map((news, i) => (
             <NewsCard key={i} news={news} defaultUrl={defaultUrl} />
           ))}
-          <a 
+          <a
             href={defaultUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -148,7 +148,7 @@ export default function NewsSection({ country, district }) {
   const fetchFromNewsData = async (query) => {
     const lang = language === 'ml' ? 'ml' : 'en';
     const rawUrl = `https://newsdata.io/api/1/latest?apikey=${NEWSDATA_API_KEY}&q=${encodeURIComponent(query)}&language=${lang}`;
-    
+
     const tryProxy = async (proxyUrl) => {
       const response = await fetchWithTimeout(`${proxyUrl}${encodeURIComponent(rawUrl)}`);
       const data = await response.json();
@@ -170,10 +170,10 @@ export default function NewsSection({ country, district }) {
   const fetchLiveNews = async (query, isTopLevel = false) => {
     const langCode = language === 'ml' ? 'ml' : 'en';
     const ceid = language === 'ml' ? 'IN:ml' : 'IN:en';
-    const rssUrl = isTopLevel 
+    const rssUrl = isTopLevel
       ? `https://news.google.com/rss?hl=${langCode}-IN&gl=IN&ceid=${ceid}`
       : `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=${langCode}-IN&gl=IN&ceid=${ceid}`;
-    
+
     const timestamp = Date.now();
     const cleanUrl = rssUrl + (rssUrl.includes('?') ? '&' : '?') + `_t=${timestamp}`;
 
@@ -210,7 +210,7 @@ export default function NewsSection({ country, district }) {
 
   const fetchNews = async () => {
     setLoading(true);
-    
+
     // Direct RSS Topic URLs for maximum stability on Vercel
     const TOPICS = {
       INDIA: "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en",
@@ -229,10 +229,10 @@ export default function NewsSection({ country, district }) {
     // Robust Fetching Sequence
     let finalD = dAPI.length > 0 ? dAPI : await fetchLiveNews(language === 'ml' ? `${district} വാർത്ത` : `${district} kerala news`);
     let finalK = kAPI.length > 0 ? kAPI : await fetchLiveNews(language === 'ml' ? 'കേരളം' : 'kerala top news');
-    
+
     // India row fallback using direct topic feed if possible
     let finalI = iAPI.length > 0 ? iAPI : await fetchLiveNews(language === 'ml' ? TOPICS.INDIA_ML : TOPICS.INDIA, true);
-    
+
     // World row fallback using direct topic or search
     let finalC = cAPI.length > 0 ? cAPI : await fetchLiveNews(language === 'ml' ? TOPICS.WORLD_ML : TOPICS.WORLD, true);
 
@@ -259,7 +259,7 @@ export default function NewsSection({ country, district }) {
             </div>
           </div>
         </div>
-        
+
         <div className="flex items-center gap-4">
           <div className="relative flex bg-brand/5 dark:bg-emerald-900/30 p-1 rounded-full border border-brand/10 w-28 h-12">
             <div className={`absolute top-1 bottom-1 w-[calc(50%-4px)] bg-brand rounded-full transition-all duration-500 shadow-lg shadow-brand/20 ${language === 'en' ? 'left-1' : 'left-[calc(50%+2px)]'}`} />
@@ -273,29 +273,29 @@ export default function NewsSection({ country, district }) {
       </div>
 
       <div className="space-y-12">
-        <NewsRow 
-          title={`${district} Pulse`} 
-          items={newsData.district} 
-          loading={loading} 
-          defaultUrl={DISTRICT_URLS[district] || 'https://www.onmanorama.com/news/kerala.html'} 
+        <NewsRow
+          title={`${district} Pulse`}
+          items={newsData.district}
+          loading={loading}
+          defaultUrl={DISTRICT_URLS[district] || 'https://www.onmanorama.com/news/kerala.html'}
         />
-        <NewsRow 
-          title="Kerala Highlights" 
-          items={newsData.kerala} 
-          loading={loading} 
-          defaultUrl="https://www.onmanorama.com/news/kerala.html" 
+        <NewsRow
+          title="Kerala Highlights"
+          items={newsData.kerala}
+          loading={loading}
+          defaultUrl="https://www.onmanorama.com/news/kerala.html"
         />
-        <NewsRow 
-          title="India Bulletin" 
-          items={newsData.india} 
-          loading={loading} 
-          defaultUrl="https://www.onmanorama.com/news/india.html" 
+        <NewsRow
+          title="India Bulletin"
+          items={newsData.india}
+          loading={loading}
+          defaultUrl="https://www.onmanorama.com/news/india.html"
         />
-        <NewsRow 
-          title={`${country.name} & World`} 
-          items={newsData.country} 
-          loading={loading} 
-          defaultUrl="https://www.onmanorama.com/news/world.html" 
+        <NewsRow
+          title={`${country.name} & World`}
+          items={newsData.country}
+          loading={loading}
+          defaultUrl="https://www.onmanorama.com/news/world.html"
         />
       </div>
     </div>
