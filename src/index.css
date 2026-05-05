@@ -160,6 +160,14 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 9999px; 
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Aesthetic Animations */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(10px); }

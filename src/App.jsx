@@ -71,7 +71,11 @@ function App() {
               <WeatherWidget country={location.country} district={location.district} />
             </div>
             <div className="xl:col-span-12">
-              <NewsSection />
+              <NewsSection 
+                country={location.country} 
+                district={location.district} 
+                isDarkMode={isDarkMode} 
+              />
             </div>
           </div>
         </div>
