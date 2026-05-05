@@ -69,7 +69,7 @@ const WeatherCard = ({ title, location, data, isKerala }) => (
   </div>
 );
 
-export default function WeatherWidget({ country, district }) {
+export default function WeatherWidget({ country, city, district }) {
   const [weather, setWeather] = useState({ abroad: null, kerala: null, loading: true });
   const [refreshing, setRefreshing] = useState(false);
 
@@ -82,18 +82,35 @@ export default function WeatherWidget({ country, district }) {
     } catch { return null; }
   }, []);
 
+  const getCityCoords = useCallback(async (cityName, countryName) => {
+    try {
+      const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=1&language=en&format=json`);
+      const data = await response.json();
+      if (data.results && data.results.length > 0) {
+        return { lat: data.results[0].latitude, lon: data.results[0].longitude };
+      }
+      return null;
+    } catch { return null; }
+  }, []);
+
   const getAllWeather = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
     else setWeather(prev => ({ ...prev, loading: true }));
-    const activeCountry = country?.coords ? country : (COUNTRIES.find(c => c.id === country.id) || COUNTRIES[1]);
+    
     const keralaCoords = DISTRICT_COORDS[district] || DISTRICT_COORDS['Thrissur'];
+    
+    // Resolve abroad coords
+    let abroadCoords = country.coords; // Default to country center
+    const cityCoords = await getCityCoords(city, country.name);
+    if (cityCoords) abroadCoords = cityCoords;
+
     const [abroadData, keralaData] = await Promise.all([
-      fetchWeather(activeCountry.coords?.lat, activeCountry.coords?.lon),
+      fetchWeather(abroadCoords?.lat, abroadCoords?.lon),
       fetchWeather(keralaCoords?.lat, keralaCoords?.lon)
     ]);
     setWeather({ abroad: abroadData, kerala: keralaData, loading: false });
     setRefreshing(false);
-  }, [country, district, fetchWeather]);
+  }, [country, city, district, fetchWeather, getCityCoords]);
 
   useEffect(() => {
     let mounted = true;
@@ -132,7 +149,7 @@ export default function WeatherWidget({ country, district }) {
       </div>
 
       <div className="flex-1 flex flex-col lg:flex-row gap-6 min-w-0">
-        <WeatherCard title="Your Residence" location={country.cities[0]} data={weather.abroad} isKerala={false} />
+        <WeatherCard title="Your Residence" location={city || country.cities[0]} data={weather.abroad} isKerala={false} />
         <WeatherCard title="Kerala Home" location={district} data={weather.kerala} isKerala={true} />
       </div>
     </div>

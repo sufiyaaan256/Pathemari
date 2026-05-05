@@ -10,6 +10,7 @@ import Footer from './components/Footer';
 function App() {
   const [location, setLocation] = useState({
     country: JSON.parse(localStorage.getItem('gulfMalayali_country')) || { id: 'uae', name: 'UAE', flag: '🇦🇪', currency: 'AED', currencyName: 'UAE Dirham', cities: ['Dubai'], timezone: 'Asia/Dubai', coords: { lat: 25.2048, lon: 55.2708 } },
+    city: localStorage.getItem('gulfMalayali_city') || 'Dubai',
     district: localStorage.getItem('gulfMalayali_district') || 'Thrissur'
   });
 
@@ -69,7 +70,7 @@ function App() {
               <RateCard country={location.country} />
             </div>
             <div className="xl:col-span-8 h-full">
-              <WeatherWidget country={location.country} district={location.district} />
+              <WeatherWidget country={location.country} city={location.city} district={location.district} />
             </div>
 
             <div className="xl:col-span-12">
