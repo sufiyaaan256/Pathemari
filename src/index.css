@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #059669;
+  --color-brand-dark: #064e3b;
+  --color-brand-light: #ecfdf5;
+  --color-brand-accent: #10b981;
+}
+
+:root {
+  --font-syne: "Syne", sans-serif;
+  --font-dm-sans: "DM Sans", sans-serif;
+  
+  /* Light Mode */
+  --bg-app: #f0fdf4;
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: #d1fae5;
+  --text-main: #064e3b;
+  --text-secondary: rgba(6, 78, 59, 0.6);
+  --surface-1: #ffffff;
+  --input-bg: #ffffff;
+}
+
+.dark {
+  /* Dark Mode */
+  --bg-app: #022c22;
+  --glass-bg: rgba(6, 40, 30, 0.8);
+  --glass-border: rgba(16, 185, 129, 0.3);
+  --text-main: #f0fdf4;
+  --text-secondary: rgba(240, 253, 244, 0.6);
+  --surface-1: #064e3b;
+  --input-bg: rgba(2, 20, 15, 0.6);
+}
+
+html, body {
+  @apply m-0 p-0 w-full overflow-x-hidden;
+  font-family: var(--font-dm-sans);
+  background-color: var(--bg-app);
+}
+
+.app-container {
+  @apply min-h-screen w-full relative flex flex-col overflow-x-hidden transition-all duration-700 ease-in-out;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+.glass {
+  @apply rounded-3xl p-6 md:p-8 border transition-all duration-500;
+  background-color: var(--glass-bg);
+  border-color: var(--glass-border);
+  color: var(--text-main);
+  backdrop-filter: blur(16px);
+}
+
+.input-field {
+  @apply w-full border rounded-2xl px-5 py-4 font-black transition-all outline-none;
+  background-color: var(--input-bg);
+  border-color: var(--glass-border);
+  color: var(--text-main);
+}
+
+.dropdown-card {
+  @apply absolute top-full left-0 w-full mt-3 border rounded-3xl shadow-2xl z-[110] max-h-80 overflow-y-auto p-2;
+  background-color: var(--surface-1);
+  border-color: var(--glass-border);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-black tracking-tight;
+  font-family: var(--font-syne);
+  color: var(--text-main);
+}
+
+.text-location {
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  line-height: 1.1;
+  @apply font-black tracking-tighter break-words;
+}
+
+.text-muted {
+  @apply font-black uppercase tracking-widest text-[9px];
+  color: var(--text-secondary);
+}
+
+.opacity-low {
+  color: var(--text-secondary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { @apply bg-brand/20 rounded-full; }
+
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

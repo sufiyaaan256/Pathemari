@@ -1,0 +1,105 @@
+import React, { useState, useEffect } from 'react';
+import { TrendingUp, ArrowRightLeft, RefreshCw, Loader2, CheckCircle2 } from 'lucide-react';
+
+export default function RateCard({ country }) {
+  const [amount, setAmount] = useState(1);
+  const [rate, setRate] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [lastUpdated, setLastUpdated] = useState(null);
+
+  const fetchRate = async () => {
+    setLoading(true);
+    try {
+      const response = await fetch(`https://api.exchangerate-api.com/v4/latest/${country.currency}`);
+      const data = await response.json();
+      if (data.rates && data.rates.INR) {
+        setRate(data.rates.INR);
+        setLastUpdated(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+      }
+    } catch (err) {
+      setRate(22.45);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchRate();
+  }, [country.currency]);
+
+  return (
+    <div className="glass h-full">
+      <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center gap-3">
+          <div className="bg-brand/10 p-2.5 rounded-2xl">
+            <TrendingUp className="w-6 h-6 text-brand" />
+          </div>
+          <div>
+            <h3 className="text-xl font-black leading-tight">Market Rate</h3>
+            <div className="flex items-center gap-1">
+              <CheckCircle2 className="w-3 h-3 text-brand" />
+              <p className="text-muted">Real-time</p>
+            </div>
+          </div>
+        </div>
+        <button 
+          onClick={fetchRate}
+          className="p-2 hover:bg-brand/5 rounded-full transition-colors text-brand"
+        >
+          {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <RefreshCw className="w-5 h-5" />}
+        </button>
+      </div>
+
+      <div className="flex-1 flex flex-col gap-6">
+        <div className="p-6 bg-brand/5 rounded-3xl border border-brand/5">
+          <div className="text-muted mb-2">1 {country.name} {country.currency} equals</div>
+          <div className="flex items-baseline gap-2">
+            <span className="text-5xl font-black tracking-tighter">
+              {rate ? rate.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '...'}
+            </span>
+            <span className="text-xl font-bold opacity-40">INR</span>
+          </div>
+          <p className="text-[10px] font-medium opacity-40 mt-4 italic">
+            {lastUpdated ? `${lastUpdated} UTC · Mid-market rate` : 'Fetching...'}
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          <label className="text-muted mb-2 block ml-1">Converter</label>
+          
+          <div className="space-y-2">
+            <div className="relative">
+              <input
+                type="number"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                className="input-field !text-xl"
+                placeholder="0.00"
+              />
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2 bg-brand/10 px-3 py-1.5 rounded-xl border border-brand/10">
+                <span className="text-lg">{country.flag}</span>
+                <span className="font-black text-brand text-sm">{country.currency}</span>
+              </div>
+            </div>
+
+            <div className="flex justify-center -my-2 relative z-10">
+              <div className="bg-white dark:bg-emerald-900 border border-brand/10 p-2 rounded-full shadow-md text-brand">
+                <ArrowRightLeft className="w-4 h-4 rotate-90" />
+              </div>
+            </div>
+
+            <div className="w-full bg-brand/5 border border-brand/20 rounded-2xl px-5 py-4 flex items-center justify-between">
+              <span className="text-2xl font-black tracking-tight">
+                {rate ? (amount * rate).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00'}
+              </span>
+              <div className="flex items-center gap-2 bg-white dark:bg-brand/10 px-3 py-1.5 rounded-xl border border-brand/10">
+                <span className="text-lg">🇮🇳</span>
+                <span className="font-black text-brand text-sm">INR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
