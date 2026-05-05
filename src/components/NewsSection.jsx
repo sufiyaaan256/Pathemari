@@ -211,33 +211,32 @@ export default function NewsSection({ country, district }) {
   const fetchNews = async () => {
     setLoading(true);
     
-    // Attempt API fetching for all
-    const results = await Promise.all([
+    // Direct RSS Topic URLs for maximum stability on Vercel
+    const TOPICS = {
+      INDIA: "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en",
+      INDIA_ML: "https://news.google.com/rss?hl=ml-IN&gl=IN&ceid=IN:ml",
+      WORLD: "https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx1YlY4U0FtVnVHZ0pWVXlnQVAB?hl=en-IN&gl=IN&ceid=IN:en",
+      WORLD_ML: "https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx1YlY4U0FtVnVHZ0pWVXlnQVAB?hl=ml-IN&gl=IN&ceid=IN:ml"
+    };
+
+    const [dAPI, kAPI, iAPI, cAPI] = await Promise.all([
       fetchFromNewsData(language === 'ml' ? `${district}` : `${district} Kerala`),
       fetchFromNewsData(language === 'ml' ? `കേരളം` : `Kerala`),
       fetchFromNewsData(language === 'ml' ? `ഇന്ത്യ` : `India`),
       fetchFromNewsData(language === 'ml' ? `${country.name}` : `${country.name}`)
     ]);
 
-    const [dAPI, kAPI, iAPI, cAPI] = results;
-
-    // Aggressive Fallbacks
-    let finalD = dAPI.length > 0 ? dAPI : await fetchLiveNews(language === 'ml' ? `${district} കേരളം` : `${district} kerala news`);
+    // Robust Fetching Sequence
+    let finalD = dAPI.length > 0 ? dAPI : await fetchLiveNews(language === 'ml' ? `${district} വാർത്ത` : `${district} kerala news`);
     let finalK = kAPI.length > 0 ? kAPI : await fetchLiveNews(language === 'ml' ? 'കേരളം' : 'kerala top news');
-    let finalI = iAPI.length > 0 ? iAPI : await fetchLiveNews("", true);
     
-    // Special fallback for World row using country name
-    let finalC = cAPI.length > 0 ? cAPI : await fetchLiveNews(language === 'ml' ? `${country.name} വാർത്ത` : `${country.name} latest news`);
+    // India row fallback using direct topic feed if possible
+    let finalI = iAPI.length > 0 ? iAPI : await fetchLiveNews(language === 'ml' ? TOPICS.INDIA_ML : TOPICS.INDIA, true);
     
-    // Last ditch effort for India if it's still empty
-    if (finalI.length === 0) finalI = await fetchLiveNews(language === 'ml' ? 'ഇന്ത്യ പ്രധാന വാർത്തകൾ' : 'india news');
+    // World row fallback using direct topic or search
+    let finalC = cAPI.length > 0 ? cAPI : await fetchLiveNews(language === 'ml' ? TOPICS.WORLD_ML : TOPICS.WORLD, true);
 
-    setNewsData({ 
-      district: finalD.length > 0 ? [{ title: "✅ DEPLOYMENT VERIFIED: Fetching...", link: "#", pubDate: new Date().toISOString() }, ...finalD] : [], 
-      kerala: finalK, 
-      india: finalI, 
-      country: finalC 
-    });
+    setNewsData({ district: finalD, kerala: finalK, india: finalI, country: finalC });
     setLoading(false);
   };
 
