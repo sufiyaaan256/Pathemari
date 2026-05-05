@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { MapPin, ChevronDown, Check } from 'lucide-react';
 import { COUNTRIES, KERALA_DISTRICTS } from '../constants';
 
@@ -14,7 +14,7 @@ export default function LocationPicker({ onLocationChange }) {
     localStorage.setItem('gulfMalayali_country', JSON.stringify(selectedCountry));
     localStorage.setItem('gulfMalayali_district', selectedDistrict);
     onLocationChange({ country: selectedCountry, district: selectedDistrict });
-  }, [selectedCountry, selectedDistrict]);
+  }, [selectedCountry, selectedDistrict, onLocationChange]);
 
   useEffect(() => {
     const handleClickOutside = (e) => {

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Newspaper, ExternalLink, Calendar, ArrowRight } from 'lucide-react';
 
 export default function NewsSection() {

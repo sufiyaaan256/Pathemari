@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import LocationPicker from './components/LocationPicker';
 import RateCard from './components/RateCard';
 import WeatherWidget from './components/WeatherWidget';

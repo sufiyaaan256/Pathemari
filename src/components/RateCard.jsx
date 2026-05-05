@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { TrendingUp, ArrowRightLeft, RefreshCw, Loader2, CheckCircle2 } from 'lucide-react';
 
 export default function RateCard({ country }) {
@@ -8,7 +8,7 @@ export default function RateCard({ country }) {
   const [lastUpdated, setLastUpdated] = useState(null);
   const [isReverse, setIsReverse] = useState(false);
 
-  const fetchRate = async () => {
+  const fetchRate = useCallback(async () => {
     setLoading(true);
     try {
       const response = await fetch(`https://api.exchangerate-api.com/v4/latest/${country.currency}`);
@@ -17,16 +17,21 @@ export default function RateCard({ country }) {
         setRate(data.rates.INR);
         setLastUpdated(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hour12: false }));
       }
-    } catch (err) {
+    } catch {
       setRate(22.45);
     } finally {
       setLoading(false);
     }
-  };
+  }, [country.currency]);
 
   useEffect(() => {
-    fetchRate();
-  }, [country.currency]);
+    let mounted = true;
+    const init = async () => {
+      if (mounted) await fetchRate();
+    };
+    init();
+    return () => { mounted = false; };
+  }, [fetchRate]);
 
   const convertedValue = rate 
     ? (isReverse ? (amount / rate) : (amount * rate)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 3 }) 
