@@ -3,6 +3,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import RateCard from './components/RateCard';
 import WeatherWidget from './components/WeatherWidget';
+import GoldRate from './components/GoldRate';
 import NewsSection from './components/NewsSection';
 import LiveNews from './components/LiveNews';
 import Footer from './components/Footer';
@@ -84,6 +85,10 @@ function App() {
   />
 </div> 
 */}
+
+            <div className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-500">
+              <GoldRate country={location.country} />
+            </div>
 
             <div className="xl:col-span-12 mt-4">
               <LiveNews />

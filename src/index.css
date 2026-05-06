@@ -60,7 +60,6 @@ html, body {
   transition: background-color 0.7s ease-in-out, color 0.7s ease-in-out;
   background-color: var(--bg-app);
   color: var(--text-main);
-  transform: translateZ(0);
 }
 
 .glass {

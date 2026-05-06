@@ -2,7 +2,7 @@ import { Sailboat, Sun, Moon } from 'lucide-react';
 
 export default function Header({ scrolled, location, times, isDarkMode, setIsDarkMode }) {
   return (
-    <header className={`fixed top-0 left-0 right-0 z-[200] transition-all duration-500 ${
+    <header className={`fixed top-0 left-0 right-0 z-[500] transition-all duration-500 ${
       scrolled 
         ? 'h-16 sm:h-20 bg-white/40 dark:bg-emerald-950/40 backdrop-blur-3xl shadow-xl border-b border-brand/5' 
         : 'h-20 sm:h-28 bg-transparent border-b border-transparent'
