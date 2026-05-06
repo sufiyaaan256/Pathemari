@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import RateCard from './components/RateCard';
 import WeatherWidget from './components/WeatherWidget';
 import GoldRate from './components/GoldRate';
+import CalendarCard from './components/CalendarCard';
 import NewsSection from './components/NewsSection';
 import LiveNews from './components/LiveNews';
 import Footer from './components/Footer';
@@ -92,6 +93,10 @@ function App() {
 
             <div className="xl:col-span-12 mt-4">
               <LiveNews />
+            </div>
+
+            <div className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-700">
+              <CalendarCard country={location.country} />
             </div>
           </div>
         </div>
