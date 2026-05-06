@@ -259,7 +259,7 @@ export default function LocationPicker({ onLocationChange }) {
               {KERALA_DISTRICTS.map(d => (
                 <button 
                   key={d} 
-                  onClick={() => { setSelectedDistrict(d); setIsDistrictOpen(false); }} 
+                  onClick={() => handleDistrictSelect(d)} 
                   className={`w-full px-4 py-3.5 rounded-2xl text-left flex items-center justify-between hover:bg-brand/5 transition-all ${selectedDistrict === d ? 'bg-brand/10' : ''}`}
                 >
                   <span className={`font-black text-lg ${selectedDistrict === d ? 'text-brand' : ''}`}>{d}</span>

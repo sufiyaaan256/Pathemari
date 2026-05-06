@@ -31,6 +31,11 @@
   --input-bg: rgba(2, 20, 15, 0.6);
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  box-sizing: border-box;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -52,21 +57,24 @@ html, body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
-  transition: all 0.7s ease-in-out;
+  transition: background-color 0.7s ease-in-out, color 0.7s ease-in-out;
   background-color: var(--bg-app);
   color: var(--text-main);
+  transform: translateZ(0);
 }
 
 .glass {
   border-radius: 1.5rem;
   padding: 1rem;
   border-width: 1px;
-  transition: all 0.5s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
   background-color: var(--glass-bg);
   border-color: var(--glass-border);
   color: var(--text-main);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  will-change: transform, background-color;
+  transform: translateZ(0);
 }
 
 @media (min-width: 640px) {
@@ -82,7 +90,7 @@ html, body {
   border-radius: 0.75rem;
   padding: 0.75rem 1rem;
   font-weight: 900;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
   outline: none;
   background-color: var(--input-bg);
   border-color: var(--glass-border);

@@ -60,8 +60,9 @@ function App() {
         isDarkMode={isDarkMode} 
         setIsDarkMode={setIsDarkMode} 
       />
+      <div className={`${scrolled ? 'h-16 sm:h-20' : 'h-20 sm:h-28'} transition-all duration-500`} />
 
-      <main className="container mx-auto px-4 sm:px-6 pt-32 sm:pt-44 pb-20 relative z-10 flex-1">
+      <main className="container mx-auto px-4 sm:px-6 pb-20 relative z-10 flex-1">
         <div className="max-w-7xl mx-auto">
           <Hero setLocation={setLocation} />
 
@@ -73,13 +74,16 @@ function App() {
               <WeatherWidget country={location.country} city={location.city} district={location.district} />
             </div>
 
-            <div className="xl:col-span-12">
-              <NewsSection 
-                country={location.country} 
-                district={location.district} 
-                isDarkMode={isDarkMode} 
-              />
-            </div>
+{/* Temporarily hidden for rectification */}
+{/* 
+<div className="xl:col-span-12">
+  <NewsSection 
+    country={location.country} 
+    district={location.district} 
+    isDarkMode={isDarkMode} 
+  />
+</div> 
+*/}
 
             <div className="xl:col-span-12 mt-4">
               <LiveNews />

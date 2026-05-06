@@ -1,21 +1,18 @@
-import { Leaf, Sun, Moon } from 'lucide-react';
+import { Sailboat, Sun, Moon } from 'lucide-react';
 
 export default function Header({ scrolled, location, times, isDarkMode, setIsDarkMode }) {
   return (
-    <header className={`fixed top-0 left-0 right-0 z-[200] transition-all duration-700 ${
+    <header className={`fixed top-0 left-0 right-0 z-[200] transition-all duration-500 ${
       scrolled 
-        ? 'py-2 sm:py-3 bg-white/20 dark:bg-emerald-950/30 backdrop-blur-3xl shadow-xl shadow-brand/5 border-b border-brand/5' 
-        : 'py-4 sm:py-6 bg-transparent border-b border-transparent'
+        ? 'h-16 sm:h-20 bg-white/40 dark:bg-emerald-950/40 backdrop-blur-3xl shadow-xl border-b border-brand/5' 
+        : 'h-20 sm:h-28 bg-transparent border-b border-transparent'
     }`}>
-      <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between">
-        <div className="flex items-center gap-2 sm:gap-4 animate-fade-in-up">
-          <div className="bg-brand p-1.5 sm:p-2 rounded-xl shadow-lg shadow-brand/20">
-            <Leaf className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+      <div className="container mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
+        <div className="flex items-center gap-3 sm:gap-4 animate-fade-in-up">
+          <div className="bg-brand p-2 rounded-xl shadow-lg shadow-brand/20 shrink-0">
+            <Sailboat className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
           </div>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-black leading-none tracking-tight">Pravasi</h1>
-            <p className="text-[9px] sm:text-[10px] font-black text-brand uppercase tracking-[0.1em] mt-0.5">Dashboard</p>
-          </div>
+          <h1 className="text-lg sm:text-2xl font-black leading-none tracking-tighter whitespace-nowrap">Pathemari</h1>
         </div>
         
         <div className="flex items-center gap-4 sm:gap-6 animate-fade-in-up delay-100">
