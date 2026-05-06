@@ -150,6 +150,8 @@ export default function CalendarCard({ country }) {
       .sort((a, b) => a[0].localeCompare(b[0]))[0];
   }, [currentDate]);
 
+  const [selectedDate, setSelectedDate] = useState(null);
+
   const renderDays = () => {
     const days = [];
     for (let i = firstDayOfMonth; i > 0; i--) {
@@ -158,20 +160,28 @@ export default function CalendarCard({ country }) {
     for (let i = 1; i <= daysInMonth; i++) {
       const dateStr = `${viewYear}-${String(viewMonth).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
       const isToday = i === currentDate.getDate() && viewDate.getMonth() === currentDate.getMonth() && viewYear === currentDate.getFullYear();
+      const isSelected = selectedDate === dateStr;
       const holiday = currentMonthHolidays[dateStr];
 
       days.push(
         <button 
           key={i} 
-          onClick={() => holiday && setSelectedEvent({ ...holiday, date: dateStr })}
+          onClick={() => {
+            setSelectedDate(dateStr);
+            if (holiday) setSelectedEvent({ ...holiday, date: dateStr });
+            else setSelectedEvent(null);
+          }}
           className={`relative h-10 flex items-center justify-center text-sm font-black rounded-xl transition-all
-          ${isToday ? 'bg-brand text-white shadow-lg shadow-brand/20' : 'hover:bg-brand/5 text-brand/80'}
-          ${holiday ? 'ring-2 ring-brand/20 ring-inset cursor-pointer' : 'cursor-default'}`}>
+          ${isToday ? 'bg-brand text-white shadow-lg shadow-brand/20' : 
+            isSelected ? 'bg-brand/20 text-brand ring-2 ring-brand/30' : 
+            'hover:bg-brand/10 text-brand'}
+          ${holiday ? 'ring-2 ring-brand/20 ring-inset' : ''} 
+          cursor-pointer`}>
           {i}
           {holiday && (
             <div className="absolute bottom-1 flex gap-0.5">
-              {(holiday.type === 'local' || holiday.type === 'both') && <div className="w-1 h-1 rounded-full bg-rose-500" />}
-              {(holiday.type === 'kerala' || holiday.type === 'both') && <div className="w-1 h-1 rounded-full bg-amber-400" />}
+              {(holiday.type === 'local' || holiday.type === 'both') && <div className="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-sm" />}
+              {(holiday.type === 'kerala' || holiday.type === 'both') && <div className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-sm" />}
             </div>
           )}
         </button>
@@ -189,13 +199,13 @@ export default function CalendarCard({ country }) {
               <CalendarIcon className="w-5 h-5 text-brand" />
             </div>
             <div>
-              <h3 className="text-xl font-black text-brand uppercase tracking-tight">Cultural Pulse</h3>
-              <p className="text-[10px] font-black text-brand/40 uppercase tracking-widest">Digital Calendar Suite</p>
+              <h3 className="text-xl font-black text-brand uppercase tracking-tight">Calendar</h3>
+              <p className="text-[10px] font-black text-brand/40 uppercase tracking-widest">Holidays & Events</p>
             </div>
           </div>
 
           <div className="bg-brand/5 border border-brand/5 rounded-3xl p-6">
-            <span className="text-[10px] font-black text-brand/40 uppercase tracking-widest block mb-2">{currentDate.toLocaleDateString('en-US', { weekday: 'long' })}</span>
+            <span className="text-[10px] font-black text-brand/60 uppercase tracking-widest block mb-2">{currentDate.toLocaleDateString('en-US', { weekday: 'long' })}</span>
             <div className="flex items-baseline gap-3 mb-6">
               <span className="text-5xl font-black text-brand tracking-tighter">{currentDate.getDate()}</span>
               <span className="text-xl font-black uppercase tracking-tighter text-brand/60">{currentDate.toLocaleDateString('en-US', { month: 'short' })}</span>
@@ -247,7 +257,7 @@ export default function CalendarCard({ country }) {
 
           <div className="grid grid-cols-7 gap-2">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => (
-              <div key={d} className="h-8 flex items-center justify-center text-[11px] font-black text-brand/30 uppercase tracking-widest">{d}</div>
+              <div key={d} className="h-8 flex items-center justify-center text-[11px] font-black text-brand uppercase tracking-widest">{d}</div>
             ))}
             {renderDays()}
           </div>
