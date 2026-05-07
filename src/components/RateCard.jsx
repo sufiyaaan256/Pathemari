@@ -64,8 +64,8 @@ export default function RateCard({ country }) {
     <div className="card h-full flex flex-col justify-between">
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <div className="bg-emerald-100 dark:bg-emerald-900/30 p-2.5 rounded-xl shadow-inner">
-            <TrendingUp className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          <div className="bg-brand/10 p-2.5 rounded-2xl">
+            <TrendingUp className="w-6 h-6 text-brand" />
           </div>
           <div>
             <h2 className="text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">

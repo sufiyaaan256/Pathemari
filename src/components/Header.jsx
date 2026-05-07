@@ -33,9 +33,13 @@ export default function Header({ scrolled, location, times, isDarkMode, setIsDar
 
           <button 
             onClick={toggleLang}
-            className="p-2 sm:p-2.5 rounded-xl transition-all active:scale-90 flex items-center justify-center border-2 bg-brand/5 border-brand/20 text-brand dark:bg-emerald-900/40 dark:border-brand/30 dark:text-emerald-400 font-bold text-xs sm:text-sm uppercase tracking-widest gap-1"
+            className={`p-2.5 sm:p-3 rounded-xl shadow-lg transition-all active:scale-90 flex items-center justify-center border-2 font-black text-xs sm:text-sm uppercase tracking-widest gap-2 backdrop-blur-md ${
+              isDarkMode 
+                ? 'bg-emerald-900/40 border-brand/30 text-emerald-400' 
+                : 'bg-[#059669]/60 border-[#059669]/30 text-white shadow-brand/10'
+            }`}
           >
-            <Languages className="w-4 h-4" />
+            <Languages className="w-5 h-5" />
             <span className="hidden sm:inline">{lang === 'en' ? 'മല' : 'EN'}</span>
           </button>
 

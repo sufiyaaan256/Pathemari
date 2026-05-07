@@ -4,13 +4,18 @@ export const TRANSLATIONS = {
     'header.title': 'Pathemari',
     'header.kerala': 'Kerala',
 
+    // Hero
+    'hero.greeting': 'Swagatham,',
+    'hero.pravasi': 'Pravasi!',
+    'hero.subtitle': 'Your essential daily pulse, bridging the distance from <span class="text-brand underline decoration-brand/20 underline-offset-8">global horizons</span> to the heart of <span class="text-brand underline decoration-brand/20 underline-offset-8">God\'s Own Country.</span>',
+
     // Rate Card
-    'rate.title': 'Remittance Exchange Rates',
+    'rate.title': 'Exchange Rates',
     'rate.current': 'Current Rate',
     'rate.currency': 'Currency',
     'rate.amount': 'Amount',
     'rate.updated': 'Updated just now',
-    'rate.send': 'Send Money',
+    'rate.send': 'Converter',
 
     // Weather
     'weather.title': 'Weather & Environment',
@@ -30,7 +35,8 @@ export const TRANSLATIONS = {
     'news.readMore': 'Read full story on',
 
     // Calendar
-    'calendar.title': 'Cultural Pulse',
+    'calendar.title': 'Calendar',
+    'calendar.subtitle': 'Holidays & Events',
     'calendar.today': 'Today',
     'calendar.gregorian': 'Gregorian',
     'calendar.hijri': 'Hijri',
@@ -58,13 +64,18 @@ export const TRANSLATIONS = {
     'header.title': 'പത്തേമാരി',
     'header.kerala': 'കേരളം',
 
+    // Hero
+    'hero.greeting': 'സ്വാഗതം,',
+    'hero.pravasi': 'പ്രവാസി!',
+    'hero.subtitle': '<span class="text-brand underline decoration-brand/20 underline-offset-8">അകലങ്ങളിലെ</span> പ്രവാസി ജീവിതത്തെ <span class="text-brand underline decoration-brand/20 underline-offset-8">നാടുമായി</span> ബന്ധിപ്പിക്കുന്ന നിങ്ങളുടെ ദിനചര്യ ഡാഷ്ബോർഡ്.',
+
     // Rate Card
     'rate.title': 'വിനിമയ നിരക്കുകൾ',
     'rate.current': 'ഇന്നത്തെ നിരക്ക്',
     'rate.currency': 'കറൻസി',
     'rate.amount': 'തുക',
     'rate.updated': 'പുതുക്കിയത്',
-    'rate.send': 'പണം അയക്കുക',
+    'rate.send': 'കൺവെർട്ടർ',
 
     // Weather
     'weather.title': 'കാലാവസ്ഥ',
@@ -84,7 +95,8 @@ export const TRANSLATIONS = {
     'news.readMore': 'കൂടുതൽ വായിക്കാൻ',
 
     // Calendar
-    'calendar.title': 'തിയ്യതിയും സമയവും',
+    'calendar.title': 'കലണ്ടർ',
+    'calendar.subtitle': 'വിശേഷദിവസങ്ങൾ',
     'calendar.today': 'ഇന്ന്',
     'calendar.gregorian': 'ഇംഗ്ലീഷ്',
     'calendar.hijri': 'ഹിജ്റ',

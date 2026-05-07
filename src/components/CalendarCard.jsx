@@ -246,7 +246,7 @@ export default function CalendarCard({ country }) {
             </div>
             <div>
               <h3 className="text-xl sm:text-2xl font-black tracking-tight text-brand uppercase">{t('calendar.title')}</h3>
-              <p className="text-[10px] font-black text-brand/40 uppercase tracking-widest">{t('calendar.gregorian')}</p>
+              <p className="text-[10px] font-black text-brand/40 uppercase tracking-widest">{t('calendar.subtitle')}</p>
             </div>
           </div>
 
