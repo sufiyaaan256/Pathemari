@@ -2,9 +2,59 @@ import { useState } from 'react';
 import {
   Phone, Mail, Globe, MapPin, Shield, AlertTriangle,
   Building2, HeartHandshake, Siren, ChevronRight, Clock,
-  ExternalLink, Users
+  ExternalLink, Users, TreePine, FileCheck, BookUser,
+  HelpCircle, Award, Moon, Church, ShieldCheck,
+  Stethoscope, BookOpen, Landmark, Car, Flame,
+  Scale, ShieldAlert, BadgeAlert, Info
 } from 'lucide-react';
 import { EMBASSY_DATA, NRI_SERVICES, EMERGENCY_NUMBERS, MALAYALI_ORGS } from '../emergencyData';
+
+// ─── Icon Maps ─────────────────────────────────────────────
+const NRI_ICON_MAP = {
+  'Norka Roots':                        TreePine,
+  'Pravasi Bharatiya Sahayata Kendra':  HeartHandshake,
+  'eMigration Portal':                  FileCheck,
+  'Passport Seva':                      BookUser,
+  'MADAD — Consular Services':          HelpCircle,
+  'PBGJ Scheme':                        Award,
+};
+
+const TYPE_ICON_MAP = {
+  'Muslim Community':       Moon,
+  'Cultural Association':   Landmark,
+  'Christian Community':    Church,
+  'Welfare Organisation':   ShieldCheck,
+  'Professional Association': Stethoscope,
+  'Cultural / Literary':    BookOpen,
+};
+
+const TYPE_ICON_BG = {
+  'Muslim Community':       'bg-emerald-500/10',
+  'Cultural Association':   'bg-amber-500/10',
+  'Christian Community':    'bg-blue-500/10',
+  'Welfare Organisation':   'bg-brand/10',
+  'Professional Association': 'bg-purple-500/10',
+  'Cultural / Literary':    'bg-rose-500/10',
+};
+
+const TYPE_ICON_COLOR = {
+  'Muslim Community':       'text-emerald-600 dark:text-emerald-400',
+  'Cultural Association':   'text-amber-600 dark:text-amber-400',
+  'Christian Community':    'text-blue-600 dark:text-blue-400',
+  'Welfare Organisation':   'text-brand',
+  'Professional Association': 'text-purple-600 dark:text-purple-400',
+  'Cultural / Literary':    'text-rose-600 dark:text-rose-400',
+};
+
+const EMERGENCY_ICON_MAP = {
+  'Police':                   ShieldAlert,
+  'Ambulance':                BadgeAlert,
+  'Civil Defence / Fire':     Flame,
+  'Labour Ministry Hotline':  Scale,
+  'Labour Ministry (MOHRE)':  Scale,
+  'Labour Ministry (HRSD)':   Scale,
+  'Traffic Police':           Car,
+};
 
 // ─── Pill Tab ──────────────────────────────────────────────
 const TabPill = ({ label, active, onClick, icon: Icon }) => (
@@ -93,9 +143,12 @@ const EmbassySection = ({ country }) => {
           {/* Emergency Helpline — Prominent */}
           <div className="bg-rose-500/8 border border-rose-500/20 rounded-2xl p-4 flex items-center justify-between gap-4">
             <div>
-              <p className="text-[9px] font-black text-rose-600 dark:text-rose-400 uppercase tracking-widest mb-0.5">
-                🚨 Emergency Helpline
-              </p>
+              <div className="flex items-center gap-1.5 mb-0.5">
+                <Siren className="w-3 h-3 text-rose-500" />
+                <p className="text-[9px] font-black text-rose-600 dark:text-rose-400 uppercase tracking-widest">
+                  Emergency Helpline
+                </p>
+              </div>
               <p className="text-xl font-black text-rose-600 dark:text-rose-400 tracking-tight">
                 {office.emergency}
               </p>
@@ -148,26 +201,31 @@ const EmbassySection = ({ country }) => {
 // ─── Section 2: NRI Services ───────────────────────────────
 const NriSection = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    {NRI_SERVICES.map((svc, i) => (
-      <div key={i} className="bg-brand/5 border border-brand/10 rounded-3xl p-5 flex flex-col gap-4 hover:border-brand/25 transition-all">
-        <div className="flex items-start gap-3">
-          <span className="text-2xl">{svc.icon}</span>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 flex-wrap mb-1">
-              <h4 className="text-sm font-black leading-tight">{svc.name}</h4>
-              <span className="text-[9px] font-black uppercase tracking-wider text-brand bg-brand/10 px-2 py-0.5 rounded-full whitespace-nowrap">
-                {svc.tag}
-              </span>
+    {NRI_SERVICES.map((svc, i) => {
+      const Icon = NRI_ICON_MAP[svc.name] || Globe;
+      return (
+        <div key={i} className="bg-brand/5 border border-brand/10 rounded-3xl p-5 flex flex-col gap-4 hover:border-brand/25 transition-all">
+          <div className="flex items-start gap-3">
+            <div className="bg-brand/10 p-2.5 rounded-2xl shrink-0">
+              <Icon className="w-5 h-5 text-brand" />
             </div>
-            <p className="text-[11px] font-bold text-brand/50 leading-relaxed">{svc.description}</p>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 flex-wrap mb-1">
+                <h4 className="text-sm font-black leading-tight">{svc.name}</h4>
+                <span className="text-[9px] font-black uppercase tracking-wider text-brand bg-brand/10 px-2 py-0.5 rounded-full whitespace-nowrap">
+                  {svc.tag}
+                </span>
+              </div>
+              <p className="text-[11px] font-bold text-brand/50 leading-relaxed">{svc.description}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            {svc.phone && <CallButton number={svc.phone} label={svc.phone} />}
+            {svc.website && <WebButton url={svc.website} />}
           </div>
         </div>
-        <div className="flex items-center gap-2 flex-wrap">
-          {svc.phone && <CallButton number={svc.phone} label={svc.phone} />}
-          {svc.website && <WebButton url={svc.website} />}
-        </div>
-      </div>
-    ))}
+      );
+    })}
   </div>
 );
 
@@ -195,10 +253,14 @@ const CommunitySection = ({ country }) => {
         {orgs.length} organisations listed for {country.name} {country.flag}
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {orgs.map((org, i) => (
+        {orgs.map((org, i) => {
+          const OrgIcon = TYPE_ICON_MAP[org.type] || Users;
+          return (
           <div key={i} className="bg-brand/5 border border-brand/10 rounded-3xl p-5 flex flex-col gap-4 hover:border-brand/25 transition-all">
             <div className="flex items-start gap-3">
-              <span className="text-2xl">{org.icon}</span>
+              <div className={`p-2.5 rounded-2xl shrink-0 ${TYPE_ICON_BG[org.type] || 'bg-brand/10'}`}>
+                <OrgIcon className={`w-5 h-5 ${TYPE_ICON_COLOR[org.type] || 'text-brand'}`} />
+              </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-start gap-2 flex-wrap mb-1">
                   <h4 className="text-sm font-black leading-tight">{org.name}</h4>
@@ -232,11 +294,15 @@ const CommunitySection = ({ country }) => {
               )}
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
-      <p className="text-[9px] font-bold text-brand/25 uppercase tracking-widest text-center pt-2">
-        ⚠️ Verify contact numbers directly before calling — community contacts change periodically
-      </p>
+      <div className="flex items-center justify-center gap-2 pt-2">
+        <Info className="w-3 h-3 text-brand/30" />
+        <p className="text-[9px] font-bold text-brand/30 uppercase tracking-widest">
+          Verify contact numbers directly before calling — community contacts change periodically
+        </p>
+      </div>
     </div>
   );
 };
@@ -270,7 +336,9 @@ const EmergencySection = ({ country }) => {
                 }`}
             >
               <div className="flex items-center gap-3">
-                <span className="text-2xl">{item.icon}</span>
+                <div className={`p-2.5 rounded-2xl shrink-0 ${isCore ? 'bg-rose-500/10' : 'bg-brand/10'}`}>
+                  {(() => { const EI = EMERGENCY_ICON_MAP[item.service] || Shield; return <EI className={`w-5 h-5 ${isCore ? 'text-rose-500' : 'text-brand'}`} />; })()}
+                </div>
                 <div>
                   <p className={`text-[9px] font-black uppercase tracking-widest mb-0.5 ${isCore ? 'text-rose-500' : 'text-brand/50'}`}>
                     {item.service}
