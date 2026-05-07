@@ -20,14 +20,14 @@ export default function GoldRate({ country }) {
 
       // 2. Fetch Live Data
       const [currencyRes, goldRes] = await Promise.all([
-        fetch('https://api.exchangerate-api.com/v4/latest/USD'),
+        fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD'),
         fetch('https://api.gold-api.com/price/XAU')
       ]);
 
       const currencyData = await currencyRes.json();
       const goldData = await goldRes.json();
 
-      const localRate = currencyData.rates[country.currency] || 1;
+      const localRate = currencyData?.data?.rates?.[country.currency] ? parseFloat(currencyData.data.rates[country.currency]) : 1;
       const currentSpot = goldData.price || BASELINE_SPOT;
       
       // 3. Dynamic Scaling Factor
@@ -65,10 +65,22 @@ export default function GoldRate({ country }) {
       const todayKerala = calculateRates('INR', true);
       const yesterdayKerala = calculateRates('INR', false);
 
+      const tzLabel = new Intl.DateTimeFormat('en', {
+        timeZoneName: 'short',
+        timeZone: country.timezone,
+      }).formatToParts(new Date()).find(p => p.type === 'timeZoneName')?.value ?? '';
+
+      const updatedTime = new Date().toLocaleTimeString('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+        timeZone: country.timezone,
+      });
+
       setData({
         local: { today: todayLocal, yesterday: yesterdayLocal, currency: country.currency },
         kerala: { today: todayKerala, yesterday: yesterdayKerala, currency: 'INR' },
-        updated: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+        updated: `${updatedTime} ${tzLabel}`
       });
     } catch (err) {
       console.error("Gold fetch failed:", err);
@@ -76,7 +88,7 @@ export default function GoldRate({ country }) {
     } finally {
       setLoading(false);
     }
-  }, [country.currency]);
+  }, [country.currency, country.timezone]);
 
   useEffect(() => {
     fetchGoldRates();
