@@ -2,9 +2,9 @@ import { useState } from 'react';
 import {
   Phone, Mail, Globe, MapPin, Shield, AlertTriangle,
   Building2, HeartHandshake, Siren, ChevronRight, Clock,
-  ExternalLink
+  ExternalLink, Users
 } from 'lucide-react';
-import { EMBASSY_DATA, NRI_SERVICES, EMERGENCY_NUMBERS } from '../emergencyData';
+import { EMBASSY_DATA, NRI_SERVICES, EMERGENCY_NUMBERS, MALAYALI_ORGS } from '../emergencyData';
 
 // ─── Pill Tab ──────────────────────────────────────────────
 const TabPill = ({ label, active, onClick, icon: Icon }) => (
@@ -171,6 +171,76 @@ const NriSection = () => (
   </div>
 );
 
+// ─── Section 4: Malayali Community Orgs ──────────────────
+const CommunitySection = ({ country }) => {
+  const orgs = MALAYALI_ORGS[country.id];
+  if (!orgs) return (
+    <div className="text-center py-12 text-brand/40 text-sm font-bold">
+      No community data for this country yet.
+    </div>
+  );
+
+  const typeColors = {
+    'Muslim Community': 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+    'Cultural Association': 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
+    'Christian Community': 'bg-blue-500/10 text-blue-700 dark:text-blue-400',
+    'Welfare Organisation': 'bg-brand/10 text-brand',
+    'Professional Association': 'bg-purple-500/10 text-purple-700 dark:text-purple-400',
+    'Cultural / Literary': 'bg-rose-500/10 text-rose-700 dark:text-rose-400',
+  };
+
+  return (
+    <div className="space-y-4">
+      <p className="text-[10px] font-bold text-brand/40 uppercase tracking-widest">
+        {orgs.length} organisations listed for {country.name} {country.flag}
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {orgs.map((org, i) => (
+          <div key={i} className="bg-brand/5 border border-brand/10 rounded-3xl p-5 flex flex-col gap-4 hover:border-brand/25 transition-all">
+            <div className="flex items-start gap-3">
+              <span className="text-2xl">{org.icon}</span>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-start gap-2 flex-wrap mb-1">
+                  <h4 className="text-sm font-black leading-tight">{org.name}</h4>
+                  <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full whitespace-nowrap ${typeColors[org.type] || 'bg-brand/10 text-brand'}`}>
+                    {org.type}
+                  </span>
+                </div>
+                <p className="text-[11px] font-bold text-brand/50 leading-relaxed">{org.description}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 flex-wrap">
+              {org.phone && (
+                <a
+                  href={`tel:${org.phone.replace(/\s/g, '')}`}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wider bg-brand/10 text-brand border border-brand/10 hover:bg-brand hover:text-white transition-all active:scale-95"
+                >
+                  <Phone className="w-3 h-3" />
+                  {org.phone}
+                </a>
+              )}
+              {org.website && (
+                <a
+                  href={org.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wider bg-brand/10 text-brand border border-brand/10 hover:bg-brand hover:text-white transition-all active:scale-95"
+                >
+                  <ExternalLink className="w-3 h-3" />
+                  Website
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="text-[9px] font-bold text-brand/25 uppercase tracking-widest text-center pt-2">
+        ⚠️ Verify contact numbers directly before calling — community contacts change periodically
+      </p>
+    </div>
+  );
+};
+
 // ─── Section 3: Emergency Numbers ─────────────────────────
 const EmergencySection = ({ country }) => {
   const numbers = EMERGENCY_NUMBERS[country.id];
@@ -241,6 +311,7 @@ export default function EmergencyTab({ country }) {
   const tabs = [
     { id: 'embassy', label: 'Embassy', icon: Building2 },
     { id: 'nri', label: 'NRI Services', icon: HeartHandshake },
+    { id: 'community', label: 'Community', icon: Users },
     { id: 'emergency', label: 'Emergency', icon: Siren },
   ];
 
@@ -282,6 +353,7 @@ export default function EmergencyTab({ country }) {
       <div className="animate-fade-in-up">
         {activeTab === 'embassy'   && <EmbassySection   country={country} />}
         {activeTab === 'nri'       && <NriSection />}
+        {activeTab === 'community' && <CommunitySection country={country} />}
         {activeTab === 'emergency' && <EmergencySection country={country} />}
       </div>
 
