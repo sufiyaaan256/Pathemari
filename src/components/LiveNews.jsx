@@ -3,10 +3,10 @@ import { Radio, Tv, Play, Pause, X, ChevronLeft, ChevronRight } from 'lucide-rea
 import { useLanguage } from '../context/LanguageContext';
 
 const CHANNELS = [
-  { id: '1wECsnGZcfc', name: '24 News', desc: 'Leading 24-hour Malayalam news channel with deep regional coverage.' },
   { id: 's0LLVQeMmtU', name: 'Asianet News', desc: 'Kerala\'s most trusted news source with global Malayali reach.' },
-  { id: '-8d8-c0yvyU', name: 'Media One', desc: 'Comprehensive analysis and unbiased reporting on local and global affairs.' },
   { id: 'tgBTspqA5nY', name: 'Manorama News', desc: 'The digital frontier of Kerala\'s premier media house.' },
+  { id: '1wECsnGZcfc', name: '24 News', desc: 'Leading 24-hour Malayalam news channel with deep regional coverage.' },
+  { id: '-8d8-c0yvyU', name: 'Media One', desc: 'Comprehensive analysis and unbiased reporting on local and global affairs.' },
   { id: 'nObUcHKZEGY', name: 'Reporter TV', desc: 'Bold, innovative journalism and live talk shows 24/7.' }
 ];
 
