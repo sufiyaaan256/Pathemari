@@ -7,6 +7,7 @@ import GoldRate from './components/GoldRate';
 import CalendarCard from './components/CalendarCard';
 import NewsSection from './components/NewsSection';
 import LiveNews from './components/LiveNews';
+import RadioPlayer from './components/RadioPlayer';
 import EmergencyTab from './components/EmergencyTab';
 import Footer from './components/Footer';
 
@@ -94,6 +95,10 @@ function App() {
 
             <div className="xl:col-span-12 mt-4">
               <LiveNews />
+            </div>
+
+            <div className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-[600ms]">
+              <RadioPlayer country={location.country} />
             </div>
 
             <div className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-700">

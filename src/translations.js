@@ -53,6 +53,12 @@ export const TRANSLATIONS = {
     'emergency.tab.local': 'Local Emergency',
     'emergency.hours': 'Hours',
 
+    // Radio
+    'radio.title': 'Live Radio',
+    'radio.live': 'Live Now',
+    'radio.offline': 'Stopped',
+    'radio.error': 'Stream Unavailable',
+
     // Footer
     'footer.title': 'Pathemari',
     'footer.subtitle': 'Gulf Malayali Pulse',
@@ -112,6 +118,12 @@ export const TRANSLATIONS = {
     'emergency.tab.orgs': 'കൂട്ടായ്മകൾ',
     'emergency.tab.local': 'ലോക്കൽ എമർജൻസി',
     'emergency.hours': 'സമയം',
+
+    // Radio
+    'radio.title': 'എഫ്.എം റേഡിയോ',
+    'radio.live': 'തത്സമയം',
+    'radio.offline': 'നിർത്തിവച്ചു',
+    'radio.error': 'സ്ട്രീം ലഭ്യമല്ല',
 
     // Footer
     'footer.title': 'പത്തേമാരി',
