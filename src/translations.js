@@ -29,6 +29,7 @@ export const TRANSLATIONS = {
     'gold.24k': '24K Gold',
     'gold.gram': 'Per Gram',
     'gold.updated': 'Updated live',
+    'gold.disclaimer': 'Rates are indicative retail prices. Actual prices may vary based on making charges and GST.',
 
     // Live News
     'news.title': 'Malayalam News Updates',
@@ -58,6 +59,26 @@ export const TRANSLATIONS = {
     'radio.live': 'Live Now',
     'radio.offline': 'Stopped',
     'radio.error': 'Stream Unavailable',
+
+    // Fuel
+    'fuel.title': 'Fuel Prices',
+    'fuel.subtitle': 'Monthly Rates',
+    'fuel.super98': 'Super 98',
+    'fuel.special95': 'Special 95',
+    'fuel.eplus91': 'E-Plus 91',
+    'fuel.super95': 'Super 95',
+    'fuel.premium91': 'Premium 91',
+    'fuel.m95': 'M95',
+    'fuel.m91': 'M91',
+    'fuel.mumtaz': 'Mumtaz 95',
+    'fuel.jayyid': 'Jayyid 91',
+    'fuel.ultra': 'Ultra 98',
+    'fuel.95': 'Gasoline 95',
+    'fuel.91': 'Gasoline 91',
+    'fuel.diesel': 'Diesel',
+    'fuel.perLitre': 'per Litre',
+    'fuel.updated': 'May 2026',
+    'fuel.disclaimer': 'Regulated monthly prices by national authorities.',
 
     // Footer
     'footer.title': 'Pathemari',
@@ -95,6 +116,7 @@ export const TRANSLATIONS = {
     'gold.24k': '24K സ്വർണ്ണം',
     'gold.gram': 'ഗ്രാമിന്',
     'gold.updated': 'തത്സമയം',
+    'gold.disclaimer': 'ഇവ ഏകദേശ വിലകളാണ്. പണിക്കൂലിയും നികുതിയും അനുസരിച്ച് മാറ്റങ്ങൾ വരാം.',
 
     // Live News
     'news.title': 'പ്രധാന വാർത്തകൾ',
@@ -124,6 +146,26 @@ export const TRANSLATIONS = {
     'radio.live': 'തത്സമയം',
     'radio.offline': 'നിർത്തിവച്ചു',
     'radio.error': 'സ്ട്രീം ലഭ്യമല്ല',
+
+    // Fuel
+    'fuel.title': 'ഇന്ധന വില',
+    'fuel.subtitle': 'പ്രതിമാസ നിരക്ക്',
+    'fuel.super98': 'സൂപ്പർ 98',
+    'fuel.special95': 'സ്പെഷ്യൽ 95',
+    'fuel.eplus91': 'ഇ-പ്ലസ് 91',
+    'fuel.super95': 'സൂപ്പർ 95',
+    'fuel.premium91': 'പ്രീമിയം 91',
+    'fuel.m95': 'M95',
+    'fuel.m91': 'M91',
+    'fuel.mumtaz': 'മുംതാസ് 95',
+    'fuel.jayyid': 'ജയ്യിദ് 91',
+    'fuel.ultra': 'അൾട്രാ 98',
+    'fuel.95': 'പെട്രോൾ 95',
+    'fuel.91': 'പെട്രോൾ 91',
+    'fuel.diesel': 'ഡീസൽ',
+    'fuel.perLitre': 'ലിറ്ററിന്',
+    'fuel.updated': 'മേയ് 2026',
+    'fuel.disclaimer': 'ദേശീയ അധികൃതർ നിശ്ചയിച്ച പ്രതിമാസ നിരക്കുകൾ.',
 
     // Footer
     'footer.title': 'പത്തേമാരി',

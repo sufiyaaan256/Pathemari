@@ -213,7 +213,7 @@ export default function GoldRate({ country }) {
       </div>
 
       <p className="text-[9px] font-bold opacity-30 text-center uppercase tracking-widest italic">
-        * Rates are indicative retail prices. Actual prices may vary based on making charges and GST.
+        * {t('gold.disclaimer')}
       </p>
     </div>
   );
