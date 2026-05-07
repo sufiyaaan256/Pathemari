@@ -1,7 +1,9 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Calendar as CalendarIcon, Moon, Sun, ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function CalendarCard({ country }) {
+  const { t } = useLanguage();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [viewDate, setViewDate] = useState(new Date());
   const [selectedEvent, setSelectedEvent] = useState(null);
@@ -243,8 +245,8 @@ export default function CalendarCard({ country }) {
               <CalendarIcon className="w-5 h-5 text-brand" />
             </div>
             <div>
-              <h3 className="text-xl font-black text-brand uppercase tracking-tight">Calendar</h3>
-              <p className="text-[10px] font-black text-brand/40 uppercase tracking-widest">Holidays & Events</p>
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-brand uppercase">{t('calendar.title')}</h3>
+              <p className="text-[10px] font-black text-brand/40 uppercase tracking-widest">{t('calendar.gregorian')}</p>
             </div>
           </div>
 
@@ -257,11 +259,11 @@ export default function CalendarCard({ country }) {
             <div className="space-y-4 pt-4 border-t border-brand/10">
               <div className="flex items-center gap-4">
                 <div className="bg-brand/10 p-2 rounded-lg"><Moon className="w-4 h-4 text-brand" /></div>
-                <div><span className="text-[9px] font-black text-brand/40 uppercase block">Hijri</span><span className="text-sm font-black text-brand">{getHijri(currentDate)}</span></div>
+                <div><span className="text-[9px] font-black text-brand/40 uppercase block">{t('calendar.hijri')}</span><span className="text-sm font-black text-brand">{getHijri(currentDate)}</span></div>
               </div>
               <div className="flex items-center gap-4">
                 <div className="bg-brand/10 p-2 rounded-lg"><Sun className="w-4 h-4 text-brand" /></div>
-                <div><span className="text-[9px] font-black text-brand/40 uppercase block">Malayalam</span><span className="text-sm font-black text-brand">{getMalayalam(currentDate)}</span></div>
+                <div><span className="text-[9px] font-black text-brand/40 uppercase block">{t('calendar.malayalam')}</span><span className="text-sm font-black text-brand">{getMalayalam(currentDate)}</span></div>
               </div>
             </div>
           </div>
@@ -280,7 +282,7 @@ export default function CalendarCard({ country }) {
               <div className="bg-emerald-500/10 border border-emerald-500/20 p-5 rounded-2xl">
                 <div className="flex items-center gap-2 mb-2">
                   <Star className="w-3 h-3 text-emerald-500" />
-                  <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">Next Holiday</span>
+                  <p className="text-[10px] font-black text-emerald-600/40 dark:text-emerald-400/40 uppercase tracking-widest">{t('calendar.nextHoliday')}</p>
                 </div>
                 <h5 className="text-lg font-black text-emerald-700 mb-1">{nextHoliday[1].name}</h5>
                 <p className="text-xs font-bold text-emerald-600/70">{new Date(nextHoliday[0]).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}</p>
@@ -294,7 +296,7 @@ export default function CalendarCard({ country }) {
             <div className="flex flex-col"><span className="text-3xl font-black text-brand tracking-tighter leading-none">{monthName}</span><span className="text-sm font-bold opacity-30 uppercase mt-1">{viewYear}</span></div>
             <div className="flex items-center gap-3">
               <button onClick={() => setViewDate(new Date(viewDate.setMonth(viewDate.getMonth() - 1)))} className="p-2.5 bg-brand/5 hover:bg-brand/10 rounded-xl transition-all border border-brand/5"><ChevronLeft className="w-5 h-5 text-brand" /></button>
-              <button onClick={() => { setViewDate(new Date()); setSelectedEvent(null); }} className="px-4 py-2 text-[11px] font-black uppercase tracking-widest text-brand bg-brand/5 hover:bg-brand/10 rounded-xl transition-all border border-brand/5">Today</button>
+              <button onClick={() => { setViewDate(new Date()); setSelectedEvent(null); }} className="px-4 py-2 text-[11px] font-black uppercase tracking-widest text-brand bg-brand/5 hover:bg-brand/10 rounded-xl transition-all border border-brand/5">{t('calendar.today')}</button>
               <button onClick={() => setViewDate(new Date(viewDate.setMonth(viewDate.getMonth() + 1)))} className="p-2.5 bg-brand/5 hover:bg-brand/10 rounded-xl transition-all border border-brand/5"><ChevronRight className="w-5 h-5 text-brand" /></button>
             </div>
           </div>

@@ -1,7 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import { TrendingUp, ArrowRightLeft, RefreshCw, Loader2, CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function RateCard({ country }) {
+  const { t } = useLanguage();
   const [amount, setAmount] = useState(1);
   const [rate, setRate] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -59,21 +61,28 @@ export default function RateCard({ country }) {
   }).formatToParts(new Date()).find(p => p.type === 'timeZoneName')?.value ?? '';
 
   return (
-    <div className="glass h-full">
+    <div className="card h-full flex flex-col justify-between">
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <div className="bg-brand/10 p-2.5 rounded-2xl">
-            <TrendingUp className="w-6 h-6 text-brand" />
+          <div className="bg-emerald-100 dark:bg-emerald-900/30 p-2.5 rounded-xl shadow-inner">
+            <TrendingUp className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div>
-            <h3 className="text-xl font-black leading-tight">Market Rate</h3>
-            <div className="flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3 text-brand" />
-              <p className="text-muted">Real-time</p>
+            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+              {t('rate.title')}
+            </h2>
+            <div className="flex items-center gap-2 mt-1">
+              <span className="flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+                {t('rate.updated')} {lastUpdated ? `${lastUpdated} ${tzLabel}` : ''}
+              </span>
             </div>
           </div>
         </div>
-        <button
+        <button 
           onClick={fetchRate}
           className="p-2 hover:bg-brand/5 rounded-full transition-colors text-brand"
         >
@@ -83,7 +92,7 @@ export default function RateCard({ country }) {
 
       <div className="flex-1 flex flex-col gap-6">
         <div className="p-6 bg-brand/5 rounded-3xl border border-brand/5">
-          <div className="text-muted mb-2">1 {country.currencyName} equals</div>
+          <div className="text-muted mb-2">1 {country.currencyName} =</div>
           <div className="flex items-baseline gap-2">
             <span className="text-5xl font-black tracking-tighter">
               {rate ? rate.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '...'}
@@ -97,13 +106,7 @@ export default function RateCard({ country }) {
 
         <div className="space-y-4">
           <div className="flex items-center justify-between mb-2 block ml-1">
-            <label className="text-muted">Converter</label>
-            <button
-              onClick={() => setIsReverse(!isReverse)}
-              className="text-[10px] font-black uppercase tracking-widest text-brand bg-brand/10 px-2 py-1 rounded-md hover:bg-brand hover:text-white transition-all"
-            >
-              Flip Direction
-            </button>
+            <label className="text-muted">{t('rate.send')}</label>
           </div>
 
           <div className="space-y-2">

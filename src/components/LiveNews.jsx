@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { Radio, Tv, Play, Pause, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const CHANNELS = [
   { id: '1wECsnGZcfc', name: '24 News', desc: 'Leading 24-hour Malayalam news channel with deep regional coverage.' },
@@ -10,6 +11,7 @@ const CHANNELS = [
 ];
 
 export default function LiveNews() {
+  const { t } = useLanguage();
   const [activeChannel, setActiveChannel] = useState(null);
   const scrollRef = useRef(null);
   const channelRefs = useRef({});
@@ -44,7 +46,7 @@ export default function LiveNews() {
             <Radio className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-brand uppercase">Live Network</h3>
+            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-brand uppercase">{t('news.title')}</h3>
             <div className="flex items-center gap-2 mt-1">
               <div className="w-2 h-2 rounded-full bg-brand animate-pulse" />
               <p className="text-[10px] font-black text-brand/60 uppercase tracking-widest">Global Malayalam Broadcast</p>

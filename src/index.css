@@ -9,6 +9,7 @@
 :root {
   --font-syne: "Syne", sans-serif;
   --font-dm-sans: "DM Sans", sans-serif;
+  --font-malayalam: "Anek Malayalam", "DM Sans", sans-serif;
   
   /* Light Mode */
   --bg-app: #f0fdf4;

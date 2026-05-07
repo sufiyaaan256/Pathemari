@@ -1,7 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Coins, TrendingUp, TrendingDown, Clock, Globe2, MapPin, Loader2, Info } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function GoldRate({ country }) {
+  const { t } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -101,7 +103,9 @@ export default function GoldRate({ country }) {
       <div className="glass h-[400px] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-10 h-10 text-brand animate-spin" />
-          <p className="text-sm font-black text-brand/40 uppercase tracking-widest">Fetching Live Gold Pulse...</p>
+          <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+            {t('gold.updated')} {data?.updated}
+          </span>
         </div>
       </div>
     );
@@ -172,10 +176,10 @@ export default function GoldRate({ country }) {
             <Coins className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h3 className="text-2xl font-black tracking-tight text-brand uppercase">Gold Pulse</h3>
+            <h3 className="text-2xl font-black tracking-tight text-brand uppercase">{t('gold.title')}</h3>
             <div className="flex items-center gap-2 mt-1">
               <div className="w-2 h-2 rounded-full bg-brand animate-pulse" />
-              <p className="text-[10px] font-black text-brand/60 uppercase tracking-widest">Live Bullion Rates</p>
+              <p className="text-[10px] font-black text-brand/60 uppercase tracking-widest">{t('gold.updated')}</p>
             </div>
           </div>
         </div>

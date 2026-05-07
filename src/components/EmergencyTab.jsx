@@ -7,12 +7,13 @@ import {
   Stethoscope, BookOpen, Landmark, Car, Flame,
   ShieldAlert, BadgeAlert, Info
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { EMBASSY_DATA, NRI_SERVICES, EMERGENCY_NUMBERS, MALAYALI_ORGS } from '../emergencyData';
 
 // ─── Icon Maps ─────────────────────────────────────────────
 const NRI_ICON_MAP = {
   'Norka Roots':                        TreePine,
-  'MADAD — Consular Services':          HelpCircle,
+  'MADAD — Embassy Help':               HelpCircle,
   'eMigration Portal':                  FileCheck,
   'Passport Seva':                      BookUser,
 };
@@ -369,13 +370,14 @@ const EmergencySection = ({ country }) => {
 
 // ─── Main Component ────────────────────────────────────────
 export default function EmergencyTab({ country }) {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState('embassy');
 
   const tabs = [
-    { id: 'embassy', label: 'Embassy', icon: Building2 },
-    { id: 'nri', label: 'NRI Services', icon: HeartHandshake },
-    { id: 'community', label: 'Community', icon: Users },
-    { id: 'emergency', label: 'Emergency', icon: Siren },
+    { id: 'embassy', label: t('emergency.tab.embassy'), icon: Building2 },
+    { id: 'nri', label: t('emergency.tab.nri'), icon: HeartHandshake },
+    { id: 'community', label: t('emergency.tab.orgs'), icon: Users },
+    { id: 'emergency', label: t('emergency.tab.local'), icon: Siren },
   ];
 
   return (
@@ -388,9 +390,9 @@ export default function EmergencyTab({ country }) {
             <Shield className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h3 className="text-2xl font-black tracking-tight uppercase">Emergency & Services</h3>
+            <h3 className="text-2xl font-black tracking-tight uppercase">{t('emergency.title')}</h3>
             <p className="text-[10px] font-black text-brand/50 uppercase tracking-widest mt-0.5">
-              {country.flag} {country.name} · India diaspora resources
+              {country.flag} {country.name} · {t('emergency.subtitle')}
             </p>
           </div>
         </div>

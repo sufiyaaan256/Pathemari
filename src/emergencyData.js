@@ -137,23 +137,23 @@ export const NRI_SERVICES = [
   {
     name: 'Norka Roots',
     icon: '🌴',
-    description: 'Kerala Govt. support for Pravasis — welfare, re-integration, legal aid',
+    description: 'Kerala Govt. help for Pravasis — support to return home, financial and legal help',
     phone: '1800 425 3939',
     website: 'https://norkaroots.org',
     tag: 'Kerala Govt.',
   },
   {
-    name: 'MADAD — Consular Services',
+    name: 'MADAD — Embassy Help',
     icon: '📞',
-    description: 'Lodge grievances with Indian missions abroad — tracked online by MEA',
+    description: 'Register complaints and get help from Indian embassies abroad (Tracked online)',
     phone: null,
     website: 'https://madad.gov.in',
-    tag: 'MEA Portal',
+    tag: 'Govt. Portal',
   },
   {
     name: 'eMigration Portal',
     icon: '📋',
-    description: 'Mandatory ECR passport emigration clearance for protected workers',
+    description: 'Required travel clearance for workers with ECR passports',
     phone: null,
     website: 'https://emigrate.gov.in',
     tag: 'Govt. of India',
@@ -161,10 +161,10 @@ export const NRI_SERVICES = [
   {
     name: 'Passport Seva',
     icon: '🛂',
-    description: 'Apply, renew, or track Indian passport — tatkal & normal services',
+    description: 'Apply, renew, or track your Indian passport (Normal and Tatkal)',
     phone: '1800 258 1800',
     website: 'https://www.passportindia.gov.in',
-    tag: 'Ministry of External Affairs',
+    tag: 'Govt. of India',
   },
 ];
 
@@ -219,7 +219,7 @@ export const MALAYALI_ORGS = {
       type: 'Muslim Community',
       phone: '+973 3459 9814',
       website: 'https://kmccbahrain.com',
-      description: 'Major Muslim Malayali welfare org — distress support and repatriation assistance',
+      description: 'Major Muslim Kerala help group — provides emergency support and help to return home',
     },
     {
       name: 'Bahrain Keraleeya Samajam',
@@ -228,7 +228,7 @@ export const MALAYALI_ORGS = {
       type: 'Cultural Association',
       phone: '+973 1725 1878',
       website: 'https://www.bksbahrain.com',
-      description: 'Oldest cultural association for Malayalis in Bahrain — arts, sports & welfare',
+      description: 'Oldest Kerala association in Bahrain — hosts cultural events, sports, and community help',
     },
     {
       name: 'Sree Narayana Cultural Society',
@@ -237,7 +237,7 @@ export const MALAYALI_ORGS = {
       type: 'Cultural Association',
       phone: '+973 1725 5517',
       website: 'https://sncsbahrain.com',
-      description: 'Cultural and charitable organization for the Malayali community in Bahrain',
+      description: 'Cultural and charity group supporting the Kerala community in Bahrain',
     },
     {
       name: 'Kerala Catholic Association',
@@ -246,7 +246,7 @@ export const MALAYALI_ORGS = {
       type: 'Christian Community',
       phone: '+973 1723 2109',
       website: null,
-      description: 'Welfare, spiritual, and community support for Catholic Malayalis',
+      description: 'Community help and spiritual support for Catholic Malayalees',
     },
   ],
   uae: [
@@ -257,7 +257,7 @@ export const MALAYALI_ORGS = {
       type: 'Muslim Community',
       phone: '+971 4 227 4899',
       website: null,
-      description: 'Community welfare, distress support and Islamic cultural programmes in Dubai',
+      description: 'Emergency help, community support, and Islamic cultural events in Dubai',
     },
     {
       name: 'Indian Association Sharjah',
@@ -266,7 +266,7 @@ export const MALAYALI_ORGS = {
       type: 'Cultural Association',
       phone: '+971 6 561 0845',
       website: 'https://www.iassharjah.com',
-      description: 'Community organization working with NORKA — services and community welfare',
+      description: 'Community group working closely with NORKA to provide help and services',
     },
     {
       name: 'Abu Dhabi Malayalee Samajam',
@@ -275,7 +275,7 @@ export const MALAYALI_ORGS = {
       type: 'Cultural Association',
       phone: '+971 2 553 7600',
       website: 'https://samajam.ae',
-      description: 'Cultural events, community support, and welfare for Malayalis in Abu Dhabi',
+      description: 'Cultural events, community support, and help for Malayalees in Abu Dhabi',
     },
     {
       name: 'Indian Islamic Centre',
@@ -284,7 +284,7 @@ export const MALAYALI_ORGS = {
       type: 'Muslim Community',
       phone: '+971 2 642 4488',
       website: null,
-      description: 'Prominent socio-cultural and religious hub for the Indian Muslim expatriate community',
+      description: 'Main religious and community center for Indian Muslims in Abu Dhabi',
     },
   ],
   saudi: [
@@ -295,7 +295,7 @@ export const MALAYALI_ORGS = {
       type: 'Muslim Community',
       phone: null,
       website: 'https://mykmcc.org',
-      description: 'Welfare support and security scheme for Malayali expatriates across Saudi Arabia',
+      description: 'Community help and safety programs for Malayalees across Saudi Arabia',
     },
     {
       name: 'Navodaya Samskarika Vedi',
@@ -304,7 +304,7 @@ export const MALAYALI_ORGS = {
       type: 'Cultural Association',
       phone: '+966 55 428 8897',
       website: 'https://navodayaep.com',
-      description: 'Prominent social and cultural organization for the Malayali expatriate community',
+      description: 'Major social and cultural group supporting the Kerala community',
     },
     {
       name: 'OICC Suraksha Helpdesk',
@@ -313,7 +313,7 @@ export const MALAYALI_ORGS = {
       type: 'Welfare Organisation',
       phone: '+91 75598 44407',
       website: null,
-      description: 'Support network for Indians in KSA (OICC Suraksha technical support line)',
+      description: 'Support helpline and safety network for Indians living in Saudi Arabia',
     },
   ],
   qatar: [
@@ -324,7 +324,7 @@ export const MALAYALI_ORGS = {
       type: 'Muslim Community',
       phone: '+974 4421 2345',
       website: 'https://kmccqatar.com',
-      description: 'Socio-cultural organization for Keralites in Qatar — distress and welfare support',
+      description: 'Community group for Keralites in Qatar providing emergency and social help',
     },
     {
       name: 'Malayali Samajam Doha',
@@ -333,7 +333,7 @@ export const MALAYALI_ORGS = {
       type: 'Cultural Association',
       phone: '+974 6698 1763',
       website: null,
-      description: 'Cultural events and community welfare for Keralites in Doha',
+      description: 'Organizes cultural events and offers community help for Keralites in Doha',
     },
     {
       name: 'Sanskriti Qatar',
@@ -342,7 +342,7 @@ export const MALAYALI_ORGS = {
       type: 'Cultural Association',
       phone: '+974 7752 0220',
       website: 'https://sanskritiqatar.com',
-      description: 'Cultural organisation conducting NORKA welfare programs and community events',
+      description: 'Cultural group that organizes NORKA help programs and community events',
     },
     {
       name: 'Indian Cultural Centre',
@@ -351,7 +351,7 @@ export const MALAYALI_ORGS = {
       type: 'Welfare Organisation',
       phone: '+974 4468 6607',
       website: 'https://iccqatar.com',
-      description: 'Apex body for Indian expatriate organizations under the patronage of the Indian Embassy',
+      description: 'The main group for all Indian associations, supported by the Indian Embassy',
     },
   ],
   kuwait: [
@@ -362,7 +362,7 @@ export const MALAYALI_ORGS = {
       type: 'Muslim Community',
       phone: null,
       website: 'https://kuwaitkmcc.com',
-      description: 'Welfare, repatriation, and Islamic cultural events for Malayalis in Kuwait',
+      description: 'Community help, assistance to return home, and Islamic events for Malayalees',
     },
     {
       name: 'KKMA Kuwait',
@@ -371,7 +371,7 @@ export const MALAYALI_ORGS = {
       type: 'Welfare Organisation',
       phone: null,
       website: null,
-      description: 'Social welfare organization serving the Kerala diaspora in Kuwait',
+      description: 'Social group dedicated to helping the Kerala community in Kuwait',
     },
     {
       name: 'Kala Kuwait',
@@ -380,7 +380,7 @@ export const MALAYALI_ORGS = {
       type: 'Cultural Association',
       phone: '+965 9791 0261',
       website: 'https://www.kalakuwait.com',
-      description: 'Major cultural and welfare association (Contact line for Abbasiya region)',
+      description: 'Major cultural and help association (Phone number is for Abbasiya area)',
     },
     {
       name: 'KIG Kuwait',
@@ -389,7 +389,7 @@ export const MALAYALI_ORGS = {
       type: 'Muslim Community',
       phone: null,
       website: 'http://kigkuwait.com',
-      description: 'Islamic socio-cultural and charitable organization for expatriate Malayalis',
+      description: 'Islamic community and charity group for Malayalees in Kuwait',
     },
   ],
   oman: [
@@ -400,7 +400,7 @@ export const MALAYALI_ORGS = {
       type: 'Cultural Association',
       phone: '+968 9932 2910',
       website: 'https://www.iscoman.com',
-      description: 'Official Malayalam wing of the Indian Social Club in Oman — cultural & welfare activities',
+      description: 'The official Malayalam section of the Indian Social Club — hosts cultural and social activities',
     },
     {
       name: 'ISC Salalah',
@@ -409,7 +409,7 @@ export const MALAYALI_ORGS = {
       type: 'Welfare Organisation',
       phone: '+968 2323 5600',
       website: 'https://iscsalalah.com',
-      description: 'Regional club supporting the Indian and Malayali diaspora in the Salalah region',
+      description: 'Local club providing community support for Indians and Malayalees in Salalah',
     },
     {
       name: 'ISC Sohar',
@@ -418,7 +418,7 @@ export const MALAYALI_ORGS = {
       type: 'Welfare Organisation',
       phone: '+968 9170 4647',
       website: 'http://www.iscsohar.com',
-      description: 'Regional Indian club for expatriates in Sohar, managing community and welfare events',
+      description: 'Local Indian club for people in Sohar, managing community and social events',
     },
   ],
 };

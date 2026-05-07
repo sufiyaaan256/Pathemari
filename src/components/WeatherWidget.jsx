@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { Cloud, Sun, CloudRain, Wind, Droplets, SunDim, RefreshCw, Loader2, CloudLightning, Waves } from 'lucide-react';
 import { DISTRICT_COORDS, COUNTRIES } from '../constants';
 
@@ -9,7 +10,7 @@ const getWeatherIcon = (code) => {
   return <CloudRain className="w-10 h-10 text-blue-400" />;
 };
 
-const WeatherCard = ({ title, location, data, isKerala }) => (
+const WeatherCard = ({ title, location, data, isKerala, t }) => (
   <div className="flex-1 glass flex flex-col min-w-0 h-full overflow-hidden">
     <div className="flex justify-between items-start mb-8 min-w-0 gap-4">
       <div className="min-w-0 flex-1">
@@ -39,14 +40,14 @@ const WeatherCard = ({ title, location, data, isKerala }) => (
         <div className="flex items-center gap-3 min-w-0">
           <Droplets className="w-4 h-4 text-blue-400 shrink-0" />
           <div className="min-w-0">
-            <p className="text-muted truncate">Humidity</p>
+            <p className="text-muted truncate">{t('weather.humidity')}</p>
             <p className="text-xs font-black truncate">{data ? data.relative_humidity_2m : '--'}%</p>
           </div>
         </div>
         <div className="flex items-center gap-3 min-w-0">
           <Wind className="w-4 h-4 text-emerald-500 shrink-0" />
           <div className="min-w-0">
-            <p className="text-muted truncate">Wind</p>
+            <p className="text-muted truncate">{t('weather.wind')}</p>
             <p className="text-xs font-black truncate">{data ? data.wind_speed_10m : '--'} km/h</p>
           </div>
         </div>
@@ -60,7 +61,7 @@ const WeatherCard = ({ title, location, data, isKerala }) => (
         <div className="flex items-center gap-3 min-w-0">
           <Waves className="w-4 h-4 text-blue-300 shrink-0" />
           <div className="min-w-0">
-            <p className="text-muted truncate">Pressure</p>
+            <p className="text-muted truncate">{t('weather.pressure')}</p>
             <p className="text-xs font-black truncate">{data ? Math.round(data.surface_pressure) : '--'} hPa</p>
           </div>
         </div>
@@ -70,6 +71,7 @@ const WeatherCard = ({ title, location, data, isKerala }) => (
 );
 
 export default function WeatherWidget({ country, city, district }) {
+  const { t } = useLanguage();
   const [weather, setWeather] = useState({ abroad: null, kerala: null, loading: true });
   const [refreshing, setRefreshing] = useState(false);
 
@@ -132,8 +134,8 @@ export default function WeatherWidget({ country, city, district }) {
   return (
     <div className="flex flex-col gap-6 h-full min-w-0">
       <div className="flex items-center justify-between px-2">
-        <h3 className="text-sm font-black uppercase tracking-widest flex items-center gap-3">
-          Weather Pulse
+        <h3 className="text-sm font-black uppercase tracking-widest flex items-center gap-3 text-slate-500 dark:text-slate-400">
+          {t('weather.title')}
           <div className="flex gap-1">
             <div className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
             <div className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse delay-75" />
@@ -149,8 +151,21 @@ export default function WeatherWidget({ country, city, district }) {
       </div>
 
       <div className="flex-1 flex flex-col lg:flex-row gap-6 min-w-0">
-        <WeatherCard title="Your Residence" location={city || country.cities[0]} data={weather.abroad} isKerala={false} />
-        <WeatherCard title="Kerala Home" location={district} data={weather.kerala} isKerala={true} />
+        <WeatherCard 
+          title={country.name} 
+          location={city} 
+          data={weather.abroad} 
+          isKerala={false} 
+          t={t}
+        />
+        <div className="w-px bg-brand/5 dark:bg-brand/10 mx-2 block" />
+        <WeatherCard 
+          title="Kerala" 
+          location={district} 
+          data={weather.kerala} 
+          isKerala={true} 
+          t={t}
+        />
       </div>
     </div>
   );
