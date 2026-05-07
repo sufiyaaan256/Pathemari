@@ -3,20 +3,18 @@ import {
   Phone, Mail, Globe, MapPin, Shield, AlertTriangle,
   Building2, HeartHandshake, Siren, ChevronRight, Clock,
   ExternalLink, Users, TreePine, FileCheck, BookUser,
-  HelpCircle, Award, Moon, Church, ShieldCheck,
+  HelpCircle, Moon, Church, ShieldCheck,
   Stethoscope, BookOpen, Landmark, Car, Flame,
-  Scale, ShieldAlert, BadgeAlert, Info
+  ShieldAlert, BadgeAlert, Info
 } from 'lucide-react';
 import { EMBASSY_DATA, NRI_SERVICES, EMERGENCY_NUMBERS, MALAYALI_ORGS } from '../emergencyData';
 
 // ─── Icon Maps ─────────────────────────────────────────────
 const NRI_ICON_MAP = {
   'Norka Roots':                        TreePine,
-  'Pravasi Bharatiya Sahayata Kendra':  HeartHandshake,
+  'MADAD — Consular Services':          HelpCircle,
   'eMigration Portal':                  FileCheck,
   'Passport Seva':                      BookUser,
-  'MADAD — Consular Services':          HelpCircle,
-  'PBGJ Scheme':                        Award,
 };
 
 const TYPE_ICON_MAP = {
@@ -50,9 +48,6 @@ const EMERGENCY_ICON_MAP = {
   'Police':                   ShieldAlert,
   'Ambulance':                BadgeAlert,
   'Civil Defence / Fire':     Flame,
-  'Labour Ministry Hotline':  Scale,
-  'Labour Ministry (MOHRE)':  Scale,
-  'Labour Ministry (HRSD)':   Scale,
   'Traffic Police':           Car,
 };
 
