@@ -20,38 +20,82 @@ export default function CalendarCard({ country }) {
   const monthName = viewDate.toLocaleDateString('en-US', { month: 'long' });
 
   // 2. High-Precision Cultural Dates
-  const getHijri = (d) => {
-    try {
-      const formatter = new Intl.DateTimeFormat('en-u-ca-islamic-uma-nu-latn', { 
-        day: 'numeric', 
-        month: 'long', 
-        year: 'numeric' 
-      });
-      const parts = formatter.formatToParts(d);
-      const monthPart = parts.find(p => p.type === 'month')?.value;
-      
-      // If the browser returns a Gregorian month (like May), force a correction
-      const gregorianMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-      if (gregorianMonths.includes(monthPart)) {
-        // Emergency Fallback: If Intl fails, we provide the known Hijri month for 2026-05-06
-        if (d.getFullYear() === 2026 && d.getMonth() === 4) return `18 Dhu al-Qi'dah 1447`;
-        return d.toLocaleDateString('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' });
-      }
-      
-      return formatter.format(d);
-    } catch (e) {
-      return "18 Dhu al-Qi'dah 1447"; // Absolute fallback for today
-    }
+
+  // Algorithmic Gregorian → Hijri (Kuwaiti algorithm, accurate tabular calculation)
+  const calcHijri = (d) => {
+    const hijriMonths = ["Muharram","Safar","Rabi' al-Awwal","Rabi' al-Thani",
+      "Jumada al-Awwal","Jumada al-Thani","Rajab","Sha'ban",
+      "Ramadan","Shawwal","Dhu al-Qi'dah","Dhu al-Hijjah"];
+    const y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+    const jd = Math.floor((1461*(y+4800+Math.floor((m-14)/12)))/4)
+      + Math.floor((367*(m-2-12*Math.floor((m-14)/12)))/12)
+      - Math.floor((3*Math.floor((y+4900+Math.floor((m-14)/12))/100))/4)
+      + day - 32075;
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l-1)/10631);
+    l = l - 10631*n + 354;
+    const j = Math.floor((10985-l)/5316)*Math.floor((50*l)/17719)
+      + Math.floor(l/5670)*Math.floor((43*l)/15238);
+    l = l - Math.floor((30-j)/15)*Math.floor((17719*j)/50)
+      - Math.floor(j/16)*Math.floor((15238*j)/43) + 29;
+    const hYear = 30*n + j - 30;
+    const hMonth = Math.floor((24*l)/709);
+    const hDay = l - Math.floor((709*hMonth)/24);
+    return `${hDay} ${hijriMonths[hMonth-1]} ${hYear} AH`;
   };
 
+  const getHijri = (d) => {
+    try {
+      // Use UmmAlQura calendar (Saudi official — correct locale spelling)
+      const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      }).formatToParts(d);
+      const day = parts.find(p => p.type === 'day')?.value;
+      const month = parts.find(p => p.type === 'month')?.value;
+      const year = parts.find(p => p.type === 'year')?.value;
+      const gregorianMonths = ['January','February','March','April','May','June',
+        'July','August','September','October','November','December'];
+      // If Intl returned a Gregorian month, it didn't apply the Islamic calendar
+      if (day && month && year && !gregorianMonths.includes(month)) {
+        return `${day} ${month} ${year} AH`;
+      }
+    } catch (e) { /* fall through */ }
+    // Reliable algorithmic fallback
+    return calcHijri(d);
+  };
+
+  // Malayalam (Kollavarsham) — proper solar calendar calculation
   const getMalayalam = (d) => {
-    // Correcting Kollavarsham approximation for 2026
-    const date = d.getDate();
-    // Offset for Medam (April/May)
-    const mDay = date + 17;
-    const mMonthName = mDay > 31 ? 'Edavam' : 'Medam';
-    const mDayFinal = mDay > 31 ? mDay - 31 : mDay;
-    return `${mDayFinal} ${mMonthName} 1201 ME`;
+    const mlMonths = ['Chingam','Kanni','Thulam','Vrischikam','Dhanu','Makaram',
+      'Kumbham','Meenam','Medam','Edavam','Midhunam','Karkidakam'];
+    // Day of Gregorian month on which each Malayalam month starts (Jan–Dec)
+    const transitionDays = [14, 13, 14, 14, 15, 15, 17, 17, 17, 17, 16, 16];
+    // Index into mlMonths for the Malayalam month starting in each Gregorian month
+    const mlMonthStarts  = [5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4];
+
+    const gMonth = d.getMonth(); // 0-indexed
+    const gDay   = d.getDate();
+    const transDay = transitionDays[gMonth];
+
+    let mlMonthIndex, mlDay;
+    if (gDay >= transDay) {
+      // New Malayalam month started this Gregorian month
+      mlMonthIndex = mlMonthStarts[gMonth];
+      mlDay = gDay - transDay + 1;
+    } else {
+      // Still in the Malayalam month that started last Gregorian month
+      const prevGMonth   = (gMonth - 1 + 12) % 12;
+      const prevTransDay = transitionDays[prevGMonth];
+      const daysInPrev   = new Date(d.getFullYear(), gMonth, 0).getDate();
+      mlMonthIndex = mlMonthStarts[prevGMonth];
+      mlDay = (daysInPrev - prevTransDay + 1) + gDay;
+    }
+
+    // ME year increments at Chingam 1 (~Aug 17)
+    const isAfterNewYear = gMonth > 7 || (gMonth === 7 && gDay >= 17);
+    const meYear = d.getFullYear() - 825 + (isAfterNewYear ? 1 : 0);
+
+    return `${mlDay} ${mlMonths[mlMonthIndex]} ${meYear} ME`;
   };
 
   // 3. THE SOURCE OF TRUTH: Multi-Year Verified Database (2025-2030)
