@@ -9,22 +9,22 @@ const RADIO_STATIONS = {
     { id: 'yesudas', name: 'KJ Yesudas Hits', frequency: '24/7', url: 'https://stream.zeno.fm/9x1sw687nf9uv' }
   ],
   uae: [
-    { id: 'uae_live', name: 'UAE Malayalam Music', frequency: 'Digital', url: 'https://stream.zeno.fm/g8cx7tggb3quv' }
+    { id: 'uae_live', name: 'Gulf Malayalam Radio', frequency: 'Digital', url: 'https://stream.zeno.fm/g8cx7tggb3quv' }
   ],
   qatar: [
-    { id: 'qatar986', name: 'Malayalam 98.6 FM', frequency: '98.6 FM', url: 'https://stream.zeno.fm/512rbf1e3qzuv' }
+    { id: 'qatar986', name: 'Gulf Malayalam Radio', frequency: 'Digital', url: 'https://stream.zeno.fm/512rbf1e3qzuv' }
   ],
   saudi: [
-    { id: 'saudi_music', name: 'Saudi Malayali Radio', frequency: 'Digital', url: 'https://stream.zeno.fm/g8cx7tggb3quv' }
+    { id: 'saudi_music', name: 'Gulf Malayalam Radio', frequency: 'Digital', url: 'https://stream.zeno.fm/g8cx7tggb3quv' }
   ],
   bahrain: [
-    { id: 'bahrain_live', name: 'Bahrain Malayalam', frequency: 'Digital', url: 'https://stream.zeno.fm/512rbf1e3qzuv' }
+    { id: 'bahrain_live', name: 'Gulf Malayalam Radio', frequency: 'Digital', url: 'https://stream.zeno.fm/512rbf1e3qzuv' }
   ],
   kuwait: [
-    { id: 'kuwait_hits', name: 'Kuwait Live Hits', frequency: 'Digital', url: 'https://stream.zeno.fm/g8cx7tggb3quv' }
+    { id: 'kuwait_hits', name: 'Gulf Malayalam Radio', frequency: 'Digital', url: 'https://stream.zeno.fm/g8cx7tggb3quv' }
   ],
   oman: [
-    { id: 'oman_radio', name: 'Oman Pravasi', frequency: 'Digital', url: 'https://stream.zeno.fm/512rbf1e3qzuv' }
+    { id: 'oman_radio', name: 'Gulf Malayalam Radio', frequency: 'Digital', url: 'https://stream.zeno.fm/512rbf1e3qzuv' }
   ]
 };
 
