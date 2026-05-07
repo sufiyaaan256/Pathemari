@@ -4,27 +4,27 @@ import { useLanguage } from '../context/LanguageContext';
 
 const RADIO_STATIONS = {
   common: [
-    { id: 'akashavani', name: 'Akashavani Kerala', frequency: 'Govt.', url: 'https://air.pc.cdn.bitgravity.com/air/live/pbaudio112/playlist.m3u8' }, 
-    { id: 'clubfm', name: 'Club FM', frequency: '94.3 FM', url: 'https://eu1.fastcast4u.com/proxy/clubfmuae?mp=/stream' }
+    { id: 'akashavani', name: 'Akashavani Kerala', frequency: 'Govt.', url: 'https://air.pc.cdn.bitgravity.com/air/live/pbaudio044/playlist.m3u8' }, 
+    { id: 'digitalmalayali', name: 'Digital Malayali', frequency: 'Web Radio', url: 'https://radio.digitalmalayali.in/listen/stream/radio.mp3' },
+    { id: 'yesudas', name: 'KJ Yesudas Hits', frequency: '24/7', url: 'https://stream.zeno.fm/9x1sw687nf9uv' }
   ],
   uae: [
-    { id: 'hit967', name: 'Hit 96.7 FM', frequency: '96.7 FM', url: 'https://arn.streamguys1.com/hit967' },
-    { id: 'gold1013', name: 'Gold 101.3', frequency: '101.3 FM', url: 'https://n0a.radiojar.com/v48u8ytnqzquv' }
+    { id: 'uae_live', name: 'UAE Malayalam Music', frequency: 'Digital', url: 'https://stream.zeno.fm/g8cx7tggb3quv' }
   ],
   qatar: [
-    { id: 'radiosuno', name: 'Radio Suno', frequency: '91.7 FM', url: 'https://radiosuno.out.airtime.pro/radiosuno_a' }
+    { id: 'qatar986', name: 'Malayalam 98.6 FM', frequency: '98.6 FM', url: 'https://stream.zeno.fm/512rbf1e3qzuv' }
   ],
   saudi: [
-    { id: 'saudifm', name: 'Saudi Pravasi Radio', frequency: 'Digital', url: 'https://eu1.fastcast4u.com/proxy/clubfmuae?mp=/stream' }
+    { id: 'saudi_music', name: 'Saudi Malayali Radio', frequency: 'Digital', url: 'https://stream.zeno.fm/g8cx7tggb3quv' }
   ],
   bahrain: [
-    { id: 'bahrainfm', name: 'Bahrain Malayalam', frequency: 'Digital', url: 'https://eu1.fastcast4u.com/proxy/clubfmuae?mp=/stream' }
+    { id: 'bahrain_live', name: 'Bahrain Malayalam', frequency: 'Digital', url: 'https://stream.zeno.fm/512rbf1e3qzuv' }
   ],
   kuwait: [
-    { id: 'kuwaitfm', name: 'Kuwait Live', frequency: 'Digital', url: 'https://eu1.fastcast4u.com/proxy/clubfmuae?mp=/stream' }
+    { id: 'kuwait_hits', name: 'Kuwait Live Hits', frequency: 'Digital', url: 'https://stream.zeno.fm/g8cx7tggb3quv' }
   ],
   oman: [
-    { id: 'omanfm', name: 'Oman Pravasi', frequency: 'Digital', url: 'https://eu1.fastcast4u.com/proxy/clubfmuae?mp=/stream' }
+    { id: 'oman_radio', name: 'Oman Pravasi', frequency: 'Digital', url: 'https://stream.zeno.fm/512rbf1e3qzuv' }
   ]
 };
 
