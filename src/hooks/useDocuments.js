@@ -33,15 +33,18 @@ export const useDocuments = (countryId) => {
   // Load data when countryId changes
   useEffect(() => {
     if (countryId !== currentSyncId) {
-      const key = `pathemari_documents_${countryId?.toLowerCase() || 'global'}`;
-      const saved = localStorage.getItem(key);
-      try {
-        await Promise.resolve();
-        setDocuments(saved ? JSON.parse(saved) : INITIAL_DATA);
-      } catch {
-        setDocuments(INITIAL_DATA);
-      }
-      setCurrentSyncId(countryId);
+      const loadData = async () => {
+        const key = `pathemari_documents_${countryId?.toLowerCase() || 'global'}`;
+        const saved = localStorage.getItem(key);
+        try {
+          await Promise.resolve();
+          setDocuments(saved ? JSON.parse(saved) : INITIAL_DATA);
+        } catch {
+          setDocuments(INITIAL_DATA);
+        }
+        setCurrentSyncId(countryId);
+      };
+      loadData();
     }
   }, [countryId, currentSyncId]);
 
