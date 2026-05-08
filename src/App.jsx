@@ -69,76 +69,78 @@ function App() {
   }, [location.country.timezone]);
 
   return (
-    <div className={`app-container ${isDarkMode ? 'dark' : ''}`}>
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div className={`absolute top-0 right-0 w-[800px] h-[800px] rounded-full blur-[140px] -mr-96 -mt-96 transition-colors duration-1000 ${isDarkMode ? 'bg-brand/20' : 'bg-brand/10'}`} />
-        <div className={`absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full blur-[140px] -ml-96 -mb-96 transition-colors duration-1000 ${isDarkMode ? 'bg-emerald-900/20' : 'bg-brand/5'}`} />
-      </div>
+    <div className={isDarkMode ? 'dark' : ''}>
+      <div className="app-container">
+        <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+          <div className={`absolute top-0 right-0 w-[800px] h-[800px] rounded-full blur-[140px] -mr-96 -mt-96 transition-colors duration-1000 ${isDarkMode ? 'bg-brand/20' : 'bg-brand/10'}`} />
+          <div className={`absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full blur-[140px] -ml-96 -mb-96 transition-colors duration-1000 ${isDarkMode ? 'bg-emerald-900/20' : 'bg-brand/5'}`} />
+        </div>
 
-      <Header 
-        scrolled={scrolled} 
-        location={location} 
-        times={times} 
-        isDarkMode={isDarkMode} 
-        setIsDarkMode={setIsDarkMode} 
-      />
-      <div className={`${scrolled ? 'h-16 sm:h-20' : 'h-20 sm:h-28'} transition-all duration-500`} />
+        <Header 
+          scrolled={scrolled} 
+          location={location} 
+          times={times} 
+          isDarkMode={isDarkMode} 
+          setIsDarkMode={setIsDarkMode} 
+        />
+        <div className={`${scrolled ? 'h-16 sm:h-20' : 'h-20 sm:h-28'} transition-all duration-500`} />
 
-      <main className="container mx-auto px-4 sm:px-6 pb-20 relative z-10 flex-1">
-        <div className="max-w-7xl mx-auto">
-          <Hero setLocation={setLocation} />
+        <main className="container mx-auto px-4 sm:px-6 pb-20 relative z-10 flex-1">
+          <div className="max-w-7xl mx-auto">
+            <Hero setLocation={setLocation} />
 
-          <div id="rates" className="grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-8 items-stretch animate-fade-in-up delay-400">
-            <div className="xl:col-span-4 h-full">
-              <RateCard country={location.country} />
-            </div>
-            <div className="xl:col-span-8 h-full">
-              <WeatherWidget country={location.country} city={location.city} district={location.district} />
-            </div>
+            <div id="rates" className="grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-8 items-stretch animate-fade-in-up delay-400">
+              <div className="xl:col-span-4 h-full">
+                <RateCard country={location.country} />
+              </div>
+              <div className="xl:col-span-8 h-full">
+                <WeatherWidget country={location.country} city={location.city} district={location.district} />
+              </div>
 
-{/* Temporarily hidden for rectification */}
-{/* 
-<div className="xl:col-span-12">
-  <NewsSection 
-    country={location.country} 
-    district={location.district} 
-    isDarkMode={isDarkMode} 
-  />
-</div> 
-*/}
+  {/* Temporarily hidden for rectification */}
+  {/* 
+  <div className="xl:col-span-12">
+    <NewsSection 
+      country={location.country} 
+      district={location.district} 
+      isDarkMode={isDarkMode} 
+    />
+  </div> 
+  */}
 
-            <div className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-500">
-              <GoldRate country={location.country} />
-            </div>
+              <div className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-500">
+                <GoldRate country={location.country} />
+              </div>
 
-            <div className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-500">
-              <FuelPrices country={location.country} />
-            </div>
+              <div className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-500">
+                <FuelPrices country={location.country} />
+              </div>
 
-            <div id="news" className="xl:col-span-12 mt-4">
-              <LiveNews />
-            </div>
+              <div id="news" className="xl:col-span-12 mt-4">
+                <LiveNews />
+              </div>
 
-            <div id="radio" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-[550ms]">
-              <RadioPlayer country={location.country} />
-            </div>
+              <div id="radio" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-[550ms]">
+                <RadioPlayer country={location.country} />
+              </div>
 
-            <div id="offers" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-[600ms]">
-              <WeeklyOffers country={location.country} />
-            </div>
+              <div id="offers" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-[600ms]">
+                <WeeklyOffers country={location.country} />
+              </div>
 
-            <div id="calendar" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-700">
-              <CalendarCard country={location.country} />
-            </div>
+              <div id="calendar" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-700">
+                <CalendarCard country={location.country} />
+              </div>
 
-            <div id="emergency" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up">
-              <EmergencyTab country={location.country} />
+              <div id="emergency" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up">
+                <EmergencyTab country={location.country} />
+              </div>
             </div>
           </div>
-        </div>
-      </main>
+        </main>
 
-      <Footer />
+        <Footer />
+      </div>
       <MobileNav />
     </div>
   );
