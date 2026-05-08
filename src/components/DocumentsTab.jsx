@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { 
   Shield, 
   Lock, 
@@ -45,6 +45,16 @@ export default function DocumentsTab({ country }) {
   const [isViewed, setIsViewed] = useState(false);
   const [editingKey, setEditingKey] = useState(null);
   const [tempData, setTempData] = useState({});
+  const scrollContainerRef = useRef(null);
+
+  useEffect(() => {
+    if (editingKey && scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({
+        left: 0,
+        behavior: 'smooth'
+      });
+    }
+  }, [editingKey]);
 
   const startEditing = (key) => {
     setIsViewed(true);
@@ -286,7 +296,10 @@ export default function DocumentsTab({ country }) {
             </div>
           )}
 
-          <div className="grid grid-flow-col auto-cols-[78vw] lg:auto-cols-auto lg:grid-cols-2 gap-5 overflow-x-auto lg:overflow-y-auto no-scrollbar pb-6 lg:pb-0 snap-x snap-mandatory">
+          <div 
+            ref={scrollContainerRef}
+            className="grid grid-flow-col auto-cols-[75vw] lg:auto-cols-auto lg:grid-cols-2 gap-5 overflow-x-auto lg:overflow-y-auto no-scrollbar pb-6 lg:pb-0 snap-x snap-mandatory"
+          >
             {sortedActiveDocs.map(doc => {
               const isEditing = editingKey === doc.id;
               const docData = isEditing ? tempData : documents[doc.id];
@@ -353,10 +366,10 @@ export default function DocumentsTab({ country }) {
                                 if (doc.type === 'vehicle') setTempData(prev => ({ ...prev, plate: val }));
                                 else setTempData(prev => ({ ...prev, number: val }));
                               }}
-                              className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 border border-emerald-400/30 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white outline-none focus:ring-2 focus:ring-emerald-300 transition-all shadow-lg shadow-emerald-900/10 box-border"
+                              className="w-full max-w-full bg-gradient-to-r from-emerald-600 to-emerald-500 border border-emerald-400/30 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white outline-none focus:ring-2 focus:ring-emerald-300 transition-all shadow-lg shadow-emerald-900/10 box-border min-w-0"
                             />
                           ) : (
-                            <div className={`w-full bg-gradient-to-r from-emerald-600/90 to-emerald-500/90 border border-white/20 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white flex items-center justify-between shadow-lg shadow-emerald-900/5 ${!isViewed ? 'blur-md' : ''} box-border`}>
+                            <div className={`w-full max-w-full bg-gradient-to-r from-emerald-600/90 to-emerald-500/90 border border-white/20 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white flex items-center justify-between shadow-lg shadow-emerald-900/5 ${!isViewed ? 'blur-md' : ''} box-border min-w-0`}>
                               <span>{isViewed ? (doc.type === 'vehicle' ? docData.plate : docData.number) : '••••••••••••'}</span>
                             </div>
                           )}
@@ -370,10 +383,10 @@ export default function DocumentsTab({ country }) {
                           type="date"
                           value={tempData.expiry}
                           onChange={(e) => setTempData(prev => ({ ...prev, expiry: e.target.value }))}
-                          className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 border border-emerald-400/30 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white outline-none focus:ring-2 focus:ring-emerald-300 transition-all shadow-lg shadow-emerald-900/10 box-border"
+                          className="w-full max-w-full bg-gradient-to-r from-emerald-600 to-emerald-500 border border-emerald-400/30 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white outline-none focus:ring-2 focus:ring-emerald-300 transition-all shadow-lg shadow-emerald-900/10 box-border min-w-0 appearance-none"
                         />
                       ) : (
-                        <div className={`w-full bg-gradient-to-r from-emerald-600/90 to-emerald-500/90 border border-white/20 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white flex items-center justify-between shadow-lg shadow-emerald-900/5 ${!isViewed ? 'blur-md' : ''} box-border`}>
+                        <div className={`w-full max-w-full bg-gradient-to-r from-emerald-600/90 to-emerald-500/90 border border-white/20 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white flex items-center justify-between shadow-lg shadow-emerald-900/5 ${!isViewed ? 'blur-md' : ''} box-border min-w-0`}>
                           {isViewed ? (docData.expiry || 'NOT SET') : '••••••••••••'}
                         </div>
                       )}
