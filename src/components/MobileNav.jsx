@@ -1,4 +1,4 @@
-import { Home, TrendingUp, Newspaper, Radio, ShoppingBag, Calendar, PhoneCall } from 'lucide-react';
+import { Home, TrendingUp, Newspaper, Radio, ShoppingBag, Calendar, PhoneCall, Shield } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
 
 const navItems = [
@@ -9,6 +9,7 @@ const navItems = [
   { id: 'offers', icon: ShoppingBag, label: 'Offers' },
   { id: 'calendar', icon: Calendar, label: 'Calendar' },
   { id: 'emergency', icon: PhoneCall, label: 'Emergency' },
+  { id: 'documents', icon: Shield, label: 'Docs' },
 ];
 
 export default function MobileNav() {

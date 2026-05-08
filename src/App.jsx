@@ -11,6 +11,7 @@ import RadioPlayer from './components/RadioPlayer';
 import FuelPrices from './components/FuelPrices';
 import EmergencyTab from './components/EmergencyTab';
 import WeeklyOffers from './components/WeeklyOffers';
+import DocumentsTab from './components/DocumentsTab';
 import Footer from './components/Footer';
 import MobileNav from './components/MobileNav';
 
@@ -119,6 +120,10 @@ function App() {
 
               <div id="emergency" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up">
                 <EmergencyTab country={location.country} />
+              </div>
+
+              <div id="documents" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up">
+                <DocumentsTab country={location.country} />
               </div>
             </div>
           </div>
