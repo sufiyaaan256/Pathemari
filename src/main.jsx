@@ -8,13 +8,18 @@ import { registerSW } from 'virtual:pwa-register'
 
 const updateSW = registerSW({
   onNeedRefresh() {
+    console.log('PWA: New version available');
     if (confirm('New update available. Reload to update?')) {
       updateSW(true);
     }
   },
   onOfflineReady() {
-    console.log('Pathemari is ready to work offline');
+    console.log('PWA: App is now ready for offline use!');
+    alert('App is now ready for offline use!');
   },
+  onRegisterError(error) {
+    console.error('PWA: Service Worker registration error:', error);
+  }
 })
 
 createRoot(document.getElementById('root')).render(
