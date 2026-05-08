@@ -15,6 +15,8 @@ import DocumentsTab from './components/DocumentsTab';
 import Footer from './components/Footer';
 import MobileNav from './components/MobileNav';
 
+import PWAInstallPrompt from './components/PWAInstallPrompt';
+
 function App() {
   const [location, setLocation] = useState({
     country: JSON.parse(localStorage.getItem('gulfMalayali_country')) || { id: 'uae', name: 'UAE', flag: '🇦🇪', currency: 'AED', currencyName: 'UAE Dirham', cities: ['Dubai'], timezone: 'Asia/Dubai', coords: { lat: 25.2048, lon: 55.2708 } },
@@ -132,6 +134,7 @@ function App() {
         <Footer />
       </div>
       <MobileNav />
+      <PWAInstallPrompt />
     </div>
   );
 }
