@@ -60,8 +60,8 @@ export default function MobileNav() {
   }, []);
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-[100] px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pointer-events-none">
-      <div className="glass !p-1.5 !rounded-full shadow-2xl shadow-brand/20 border-white/20 dark:border-emerald-500/20 overflow-hidden pointer-events-auto">
+    <nav className="lg:hidden fixed bottom-6 left-0 right-0 z-[100] px-4 pointer-events-none flex justify-center">
+      <div className="glass !p-1 !rounded-full shadow-2xl shadow-brand/20 border-white/20 dark:border-emerald-500/20 overflow-hidden pointer-events-auto w-full max-w-md">
         <div 
           ref={scrollRef}
           className="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth px-2 py-1"
