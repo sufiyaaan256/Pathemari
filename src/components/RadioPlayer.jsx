@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 const RADIO_STATIONS = {
   common: [
-    { id: 'akashavani', name: 'AIR Malayalam', frequency: 'Govt.', url: 'https://air.pc.cdn.bitgravity.com/air/live/pbaudio044/playlist.m3u8' }, 
+    { id: 'akashavani', name: 'AIR Malayalam', frequency: 'Digital', url: 'https://air.pc.cdn.bitgravity.com/air/live/pbaudio044/playlist.m3u8' }, 
     { id: 'digitalmalayali', name: 'Digital Malayali', frequency: 'Web Radio', url: 'https://radio.digitalmalayali.in/listen/stream/radio.mp3' },
     { id: 'yesudas', name: 'KJ Yesudas Hits', frequency: '24/7', url: 'https://stream.zeno.fm/9x1sw687nf9uv' }
   ],
