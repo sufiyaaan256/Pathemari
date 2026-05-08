@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { TrendingUp, ArrowRightLeft, RefreshCw, Loader2, CheckCircle2 } from 'lucide-react';
+import { TrendingUp, ArrowRightLeft, RefreshCw, Loader2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function RateCard({ country }) {
@@ -11,6 +11,7 @@ export default function RateCard({ country }) {
   const [isReverse, setIsReverse] = useState(false);
 
   const fetchRate = useCallback(async () => {
+    await Promise.resolve();
     setLoading(true);
     try {
       // Coinbase API — closest match to Google's mid-market rate

@@ -97,7 +97,10 @@ export default function WeatherWidget({ country, city, district }) {
 
   const getAllWeather = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
-    else setWeather(prev => ({ ...prev, loading: true }));
+    else {
+      await Promise.resolve();
+      setWeather(prev => ({ ...prev, loading: true }));
+    }
     
     const keralaCoords = DISTRICT_COORDS[district] || DISTRICT_COORDS['Thrissur'];
     

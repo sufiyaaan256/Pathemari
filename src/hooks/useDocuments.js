@@ -36,6 +36,7 @@ export const useDocuments = (countryId) => {
       const key = `pathemari_documents_${countryId?.toLowerCase() || 'global'}`;
       const saved = localStorage.getItem(key);
       try {
+        await Promise.resolve();
         setDocuments(saved ? JSON.parse(saved) : INITIAL_DATA);
       } catch {
         setDocuments(INITIAL_DATA);

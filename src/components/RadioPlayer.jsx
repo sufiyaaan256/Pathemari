@@ -58,8 +58,12 @@ export default function RadioPlayer({ country }) {
   }, []);
 
   useEffect(() => {
-    setActiveStation(RADIO_STATIONS.common[0]);
-    setIsPlaying(false);
+    const reset = async () => {
+      await Promise.resolve();
+      setActiveStation(RADIO_STATIONS.common[0]);
+      setIsPlaying(false);
+    };
+    reset();
     if (audioRef.current) {
       audioRef.current.pause();
     }
