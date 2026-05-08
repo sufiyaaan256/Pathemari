@@ -141,12 +141,21 @@ export default function PWAInstallPrompt() {
           </div>
         )}
 
-        <button 
-          onClick={handleDismiss}
-          className="w-full py-4 mt-2 text-slate-400 dark:text-slate-500 font-black text-xs uppercase tracking-[0.4em] hover:text-brand transition-colors relative"
-        >
-          Maybe later
-        </button>
+        <div className="flex flex-col gap-2 mt-4 relative">
+          <button 
+            onClick={() => setShowPrompt(false)}
+            className="w-full py-4 text-slate-500 dark:text-slate-400 font-black text-[10px] uppercase tracking-[0.3em] hover:text-brand dark:hover:text-brand transition-colors"
+          >
+            Maybe later
+          </button>
+          
+          <button 
+            onClick={handleDismiss}
+            className="w-full py-2 text-slate-400 dark:text-slate-500 font-black text-[9px] uppercase tracking-[0.2em] hover:text-red-500 transition-colors opacity-50 hover:opacity-100"
+          >
+            Don't show again
+          </button>
+        </div>
 
         <div className="mt-8 pt-8 border-t border-slate-100 dark:border-white/10 flex items-center justify-center gap-3">
           <div className="w-2 h-2 rounded-full bg-brand animate-pulse" />
