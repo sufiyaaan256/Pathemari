@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { Cloud, Sun, CloudRain, Wind, Droplets, SunDim, RefreshCw, Loader2, CloudLightning, Waves } from 'lucide-react';
-import { DISTRICT_COORDS, COUNTRIES } from '../constants';
+import { DISTRICT_COORDS } from '../constants';
 
 const getWeatherIcon = (code) => {
   if (code === 0) return <Sun className="w-10 h-10 text-amber-500 animate-spin-slow" />;
@@ -84,7 +84,7 @@ export default function WeatherWidget({ country, city, district }) {
     } catch { return null; }
   }, []);
 
-  const getCityCoords = useCallback(async (cityName, countryName) => {
+  const getCityCoords = useCallback(async (cityName) => {
     try {
       const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=1&language=en&format=json`);
       const data = await response.json();

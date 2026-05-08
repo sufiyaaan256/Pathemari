@@ -22,7 +22,7 @@ export const useDocuments = (countryId) => {
     const saved = localStorage.getItem(key);
     try {
       return saved ? JSON.parse(saved) : INITIAL_DATA;
-    } catch (e) {
+    } catch {
       return INITIAL_DATA;
     }
   });
@@ -37,7 +37,7 @@ export const useDocuments = (countryId) => {
       const saved = localStorage.getItem(key);
       try {
         setDocuments(saved ? JSON.parse(saved) : INITIAL_DATA);
-      } catch (e) {
+      } catch {
         setDocuments(INITIAL_DATA);
       }
       setCurrentSyncId(countryId);

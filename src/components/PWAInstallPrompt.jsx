@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Sailboat, X, Share, PlusSquare, WifiOff, RefreshCw } from 'lucide-react';
+import { Sailboat, X, Share, PlusSquare, WifiOff } from 'lucide-react';
 
 export default function PWAInstallPrompt() {
   const [installEvent, setInstallEvent] = useState(null);
