@@ -16,6 +16,8 @@ import Footer from './components/Footer';
 import MobileNav from './components/MobileNav';
 
 import PWAInstallPrompt from './components/PWAInstallPrompt';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 function App() {
   const [location, setLocation] = useState({
@@ -135,6 +137,8 @@ function App() {
       </div>
       <MobileNav />
       <PWAInstallPrompt />
+      <Analytics />
+      <SpeedInsights />
     </div>
   );
 }
