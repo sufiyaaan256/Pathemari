@@ -15,7 +15,6 @@ const updateSW = registerSW({
   },
   onOfflineReady() {
     console.log('PWA: App is now ready for offline use!');
-    alert('App is now ready for offline use!');
   },
   onRegisterError(error) {
     console.error('PWA: Service Worker registration error:', error);
