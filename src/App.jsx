@@ -133,7 +133,9 @@ function App() {
           </div>
         </main>
 
-        <Footer />
+        <div className="relative z-[2000]">
+          <Footer />
+        </div>
       </div>
       <MobileNav />
       <PWAInstallPrompt />
