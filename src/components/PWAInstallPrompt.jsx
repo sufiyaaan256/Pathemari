@@ -24,21 +24,26 @@ export default function PWAInstallPrompt() {
     // Dismissal check
     const isDismissed = localStorage.getItem('pathemari_install_dismissed') === 'true';
 
-    const handleBeforeInstall = (e) => {
-      e.preventDefault();
-      setInstallEvent(e);
+    // Only show if not dismissed and at least 1st visit
+    if (!isDismissed && visits >= 0) {
+      console.log('PWA: Conditions met, waiting for event...');
+      const handleBeforeInstall = (e) => {
+        e.preventDefault();
+        setInstallEvent(e);
+        setShowPrompt(true);
+      };
+      window.addEventListener('beforeinstallprompt', handleBeforeInstall);
       
-      // Only show if not dismissed and at least 2nd visit
-      if (!isDismissed && visits >= 1) {
+      // If iOS Safari
+      if (ios && isSafari) {
         setShowPrompt(true);
       }
-    };
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
-    
-    // If iOS Safari, show prompt on 2nd visit
-    if (ios && isSafari && !isDismissed && visits >= 1) {
-      setShowPrompt(true);
+      return () => {
+        window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+      };
+    } else {
+      console.log('PWA: Prompt suppressed', { isDismissed, visits, isStandalone });
     }
 
     // Connectivity monitoring
