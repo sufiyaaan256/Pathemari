@@ -120,12 +120,12 @@ function App() {
                 <CalendarCard country={location.country} />
               </div>
 
-              <div id="emergency" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up">
-                <EmergencyTab country={location.country} />
-              </div>
-
               <div id="documents" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up">
                 <DocumentsTab country={location.country} />
+              </div>
+
+              <div id="emergency" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up">
+                <EmergencyTab country={location.country} />
               </div>
             </div>
           </div>

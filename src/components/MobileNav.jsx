@@ -8,8 +8,8 @@ const navItems = [
   { id: 'radio', icon: Radio, label: 'Radio' },
   { id: 'offers', icon: ShoppingBag, label: 'Offers' },
   { id: 'calendar', icon: Calendar, label: 'Calendar' },
-  { id: 'emergency', icon: PhoneCall, label: 'Emergency' },
   { id: 'documents', icon: Shield, label: 'Docs' },
+  { id: 'emergency', icon: PhoneCall, label: 'Emergency' },
 ];
 
 export default function MobileNav() {
