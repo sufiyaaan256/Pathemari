@@ -144,7 +144,7 @@ export default function DocumentsTab({ country }) {
           </button>
           
           {showAddMenu && (
-            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-64 glass shadow-2xl z-[100] p-2 animate-fade-in-up">
+            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 w-64 bg-white/95 dark:bg-slate-900/95 backdrop-blur-3xl shadow-[0_20px_70px_rgba(0,0,0,0.3)] z-[1000] p-2 animate-fade-in-up border border-white/20 rounded-2xl">
               {availableToAdd.map(doc => {
                 const Icon = doc.icon;
                 return (
@@ -244,7 +244,7 @@ export default function DocumentsTab({ country }) {
               </button>
               
               {showAddMenu && !isLocked && (
-                <div className="absolute top-full right-0 mt-4 w-72 glass shadow-2xl z-[100] p-3 animate-fade-in-up border border-brand/10 backdrop-blur-xl">
+                <div className="absolute bottom-full right-0 mb-4 w-72 bg-white/95 dark:bg-slate-900/95 backdrop-blur-3xl shadow-[0_20px_70px_rgba(0,0,0,0.3)] z-[1000] p-3 animate-fade-in-up border border-brand/20 rounded-[2rem]">
                   <div className="p-3 mb-2 border-b border-brand/5">
                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Select Document</p>
                   </div>
