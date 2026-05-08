@@ -61,7 +61,7 @@ export default function RateCard({ country }) {
   }).formatToParts(new Date()).find(p => p.type === 'timeZoneName')?.value ?? '';
 
   return (
-    <div className="card h-full flex flex-col justify-between">
+    <div className="glass h-full flex flex-col justify-between">
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
           <div className="bg-brand/10 p-2.5 rounded-2xl">

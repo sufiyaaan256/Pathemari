@@ -10,7 +10,9 @@ import LiveNews from './components/LiveNews';
 import RadioPlayer from './components/RadioPlayer';
 import FuelPrices from './components/FuelPrices';
 import EmergencyTab from './components/EmergencyTab';
+import WeeklyOffers from './components/WeeklyOffers';
 import Footer from './components/Footer';
+import MobileNav from './components/MobileNav';
 
 function App() {
   const [location, setLocation] = useState({
@@ -71,7 +73,7 @@ function App() {
         <div className="max-w-7xl mx-auto">
           <Hero setLocation={setLocation} />
 
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-8 items-stretch animate-fade-in-up delay-400">
+          <div id="rates" className="grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-8 items-stretch animate-fade-in-up delay-400">
             <div className="xl:col-span-4 h-full">
               <RateCard country={location.country} />
             </div>
@@ -98,19 +100,23 @@ function App() {
               <FuelPrices country={location.country} />
             </div>
 
-            <div className="xl:col-span-12 mt-4">
+            <div id="news" className="xl:col-span-12 mt-4">
               <LiveNews />
             </div>
 
-            <div className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-[600ms]">
+            <div id="radio" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-[550ms]">
               <RadioPlayer country={location.country} />
             </div>
 
-            <div className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-700">
+            <div id="offers" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-[600ms]">
+              <WeeklyOffers country={location.country} />
+            </div>
+
+            <div id="calendar" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up delay-700">
               <CalendarCard country={location.country} />
             </div>
 
-            <div className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up">
+            <div id="emergency" className="xl:col-span-12 mt-4 sm:mt-6 animate-fade-in-up">
               <EmergencyTab country={location.country} />
             </div>
           </div>
@@ -118,6 +124,7 @@ function App() {
       </main>
 
       <Footer />
+      <MobileNav />
     </div>
   );
 }

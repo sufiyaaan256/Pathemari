@@ -138,7 +138,7 @@ export default function RadioPlayer({ country }) {
   };
 
   return (
-    <div className="card h-full flex flex-col justify-between relative overflow-hidden group">
+    <div className="glass h-full flex flex-col justify-between relative overflow-hidden group">
       {/* Decorative blurred background */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-brand/5 rounded-full blur-[80px] -mr-32 -mt-32 pointer-events-none" />
 

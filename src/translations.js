@@ -22,6 +22,10 @@ export const TRANSLATIONS = {
     'weather.humidity': 'Humidity',
     'weather.wind': 'Wind',
     'weather.pressure': 'Pressure',
+    'offers.title': 'Weekly Offers',
+    'offers.subtitle': 'Hypermarket & supermarket deals near you.',
+    'offers.browse': 'Browse Offers',
+    'offers.week_in': "This week's offers in",
 
     // Gold Rate
     'gold.title': 'Gold Rate',
@@ -109,6 +113,10 @@ export const TRANSLATIONS = {
     'weather.humidity': 'ഈർപ്പം',
     'weather.wind': 'കാറ്റ്',
     'weather.pressure': 'മർദ്ദം',
+    'offers.title': 'വാരാന്ത്യ ഓഫറുകൾ',
+    'offers.subtitle': 'നിങ്ങളുടെ അടുത്തുള്ള സൂപ്പർമാർക്കറ്റ് ഓഫറുകൾ.',
+    'offers.browse': 'ഓഫറുകൾ കാണുക',
+    'offers.week_in': "ഈ ആഴ്ചയിലെ ഓഫറുകൾ -",
 
     // Gold Rate
     'gold.title': 'സ്വർണ്ണ വില',
