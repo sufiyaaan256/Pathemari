@@ -14,7 +14,6 @@ const navItems = [
 export default function MobileNav() {
   const [activeItem, setActiveItem] = useState('home');
   const scrollRef = useRef(null);
-  const navRef = useRef(null);
 
   const scrollToSection = (id) => {
     let element;
@@ -57,36 +56,12 @@ export default function MobileNav() {
     };
 
     window.addEventListener('scroll', handleScroll);
-    
-    // Nuclear fix for mobile fixed positioning
-    const updatePosition = () => {
-      if (!window.visualViewport || !navRef.current) return;
-      const viewport = window.visualViewport;
-      navRef.current.style.transform = `translateY(${viewport.offsetTop + viewport.height - window.innerHeight}px)`;
-    };
-
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('scroll', updatePosition);
-      window.visualViewport.addEventListener('resize', updatePosition);
-      updatePosition();
-    }
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (window.visualViewport) {
-        window.visualViewport.removeEventListener('scroll', updatePosition);
-        window.visualViewport.removeEventListener('resize', updatePosition);
-      }
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <nav 
-      ref={navRef}
-      id="mobile-nav"
-      className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[99999] w-[92%] max-w-md pointer-events-none transition-transform duration-75 ease-out"
-    >
-      <div className="glass !p-1 !rounded-full shadow-2xl shadow-black/10 border-white/20 dark:border-white/10 overflow-hidden pointer-events-auto bg-white/80 dark:bg-slate-900/80">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-[99999] px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pointer-events-none flex justify-center">
+      <div className="glass !p-1.5 !rounded-full shadow-2xl shadow-black/5 border-white/20 dark:border-white/10 overflow-hidden pointer-events-auto w-full max-w-md backdrop-blur-3xl bg-white/70 dark:bg-slate-900/70">
         <div 
           ref={scrollRef}
           className="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth px-2 py-1"

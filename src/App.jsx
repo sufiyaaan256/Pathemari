@@ -36,23 +36,8 @@ function App() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 10);
     };
-    
-    // Fix for mobile viewport height issues
-    const updateVH = () => {
-      const vh = window.innerHeight * 0.01;
-      document.documentElement.style.setProperty('--vh', `${vh}px`);
-    };
-    
-    updateVH();
     window.addEventListener('scroll', handleScroll);
-    window.addEventListener('resize', updateVH);
-    window.addEventListener('orientationchange', updateVH);
-    
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', updateVH);
-      window.removeEventListener('orientationchange', updateVH);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
