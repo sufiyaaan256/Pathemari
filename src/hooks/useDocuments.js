@@ -14,15 +14,42 @@ const INITIAL_DATA = {
   tenancyContract: { expiry: '' }
 };
 
-export const useDocuments = () => {
+export const useDocuments = (countryId) => {
+  // Lazy initialize state from localStorage to prevent flash of empty data
   const [documents, setDocuments] = useState(() => {
-    const saved = localStorage.getItem('pathemari_documents');
-    return saved ? JSON.parse(saved) : INITIAL_DATA;
+    if (typeof window === 'undefined') return INITIAL_DATA;
+    const key = `pathemari_documents_${countryId?.toLowerCase() || 'global'}`;
+    const saved = localStorage.getItem(key);
+    try {
+      return saved ? JSON.parse(saved) : INITIAL_DATA;
+    } catch (e) {
+      return INITIAL_DATA;
+    }
   });
 
+  // Track which countryId the current state belongs to
+  const [currentSyncId, setCurrentSyncId] = useState(countryId);
+
+  // Load data when countryId changes
   useEffect(() => {
-    localStorage.setItem('pathemari_documents', JSON.stringify(documents));
-  }, [documents]);
+    if (countryId !== currentSyncId) {
+      const key = `pathemari_documents_${countryId?.toLowerCase() || 'global'}`;
+      const saved = localStorage.getItem(key);
+      try {
+        setDocuments(saved ? JSON.parse(saved) : INITIAL_DATA);
+      } catch (e) {
+        setDocuments(INITIAL_DATA);
+      }
+      setCurrentSyncId(countryId);
+    }
+  }, [countryId, currentSyncId]);
+
+  // Save data whenever documents change, but only if they match the current country
+  useEffect(() => {
+    if (!countryId || countryId !== currentSyncId) return;
+    const key = `pathemari_documents_${countryId.toLowerCase()}`;
+    localStorage.setItem(key, JSON.stringify(documents));
+  }, [documents, countryId, currentSyncId]);
 
   const updateDocument = (key, data) => {
     setDocuments(prev => ({
