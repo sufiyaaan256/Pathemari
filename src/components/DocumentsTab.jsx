@@ -99,6 +99,12 @@ export default function DocumentsTab({ country }) {
 
   const docConfigs = getDocConfig();
   const activeDocs = docConfigs.filter(doc => isDocActive(doc.id));
+  const sortedActiveDocs = [...activeDocs].sort((a, b) => {
+    if (a.id === editingKey) return -1;
+    if (b.id === editingKey) return 1;
+    return 0;
+  });
+
   const hasCritical = docConfigs.some(doc => {
     const days = getDaysRemaining(documents[doc.id].expiry);
     return days !== null && days < 30;
@@ -259,25 +265,29 @@ export default function DocumentsTab({ country }) {
           </div>
         </div>
 
-        <div className="flex-1 bg-brand/5 rounded-[2.5rem] border border-brand/10 p-6 sm:p-10 backdrop-blur-sm flex flex-col relative overflow-hidden min-h-[300px]">
+        <div className="flex-1 bg-brand/5 rounded-[2.5rem] border border-brand/10 p-3 sm:p-10 backdrop-blur-sm flex flex-col relative overflow-hidden min-h-[300px]">
           {!isViewed && activeDocs.length > 0 && !editingKey && (
-            <div className="absolute inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-[2.5rem] animate-fade-in shadow-2xl border border-white/20">
-               <div className="bg-white/20 p-6 rounded-full mb-6 border border-white/30 scale-125 backdrop-blur-md">
-                 <Shield className="w-12 h-12 text-white" />
+            <div className="absolute inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-[2.5rem] animate-fade-in shadow-2xl border border-white/20 p-6 text-center">
+               <div className="bg-white/20 p-5 rounded-full mb-6 border border-white/30 backdrop-blur-md">
+                 <Shield className="w-8 h-8 sm:w-12 sm:h-12 text-white" />
                </div>
-               <h4 className="text-2xl font-black text-white uppercase tracking-[0.2em] mb-3">Documents Hidden</h4>
-               <p className="text-[10px] font-bold text-emerald-50/60 uppercase tracking-[0.4em] mb-10">Protected for your privacy</p>
+               <h4 className="text-xl sm:text-2xl font-black text-white uppercase tracking-widest mb-2 px-4">
+                 Privacy Mode
+               </h4>
+               <p className="text-[9px] font-bold text-emerald-50/60 uppercase tracking-[0.3em] mb-8">
+                 Locked for your security
+               </p>
                <button 
                 onClick={() => setIsViewed(true)}
-                className="px-14 py-5 bg-white text-emerald-600 rounded-2xl font-black text-sm tracking-widest shadow-2xl hover:scale-105 transition-all active:scale-95 border border-white"
+                className="w-full max-w-[240px] py-4 bg-white text-emerald-600 rounded-2xl font-black text-xs tracking-widest shadow-2xl hover:scale-105 transition-all active:scale-95 border border-white"
                >
-                 VIEW MY DOCUMENTS
+                 VIEW DOCUMENTS
                </button>
             </div>
           )}
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 overflow-y-auto no-scrollbar pr-2">
-            {docConfigs.filter(doc => isDocActive(doc.id)).map(doc => {
+          <div className="grid grid-flow-col auto-cols-[78vw] lg:auto-cols-auto lg:grid-cols-2 gap-5 overflow-x-auto lg:overflow-y-auto no-scrollbar pb-6 lg:pb-0 snap-x snap-mandatory">
+            {sortedActiveDocs.map(doc => {
               const isEditing = editingKey === doc.id;
               const docData = isEditing ? tempData : documents[doc.id];
               const days = getDaysRemaining(docData.expiry);
@@ -285,7 +295,7 @@ export default function DocumentsTab({ country }) {
               const Icon = doc.icon;
 
               return (
-                <div key={doc.id} className="bg-white/40 dark:bg-white/5 rounded-3xl p-6 border border-white dark:border-white/5 backdrop-blur-md relative group/card">
+                <div key={doc.id} className="w-full bg-white/40 dark:bg-white/5 rounded-[2.5rem] p-6 sm:p-8 border border-white dark:border-white/5 backdrop-blur-md relative group/card snap-center overflow-hidden flex flex-col h-full">
                   <div className="flex items-center justify-between mb-8">
                     <div className="flex items-center gap-4">
                       <div className={`p-3 rounded-2xl bg-${color}/10 text-${color}`}>
@@ -328,12 +338,12 @@ export default function DocumentsTab({ country }) {
                     )}
                   </div>
 
-                  <div className="flex flex-col gap-6">
-                    <div className="flex flex-col gap-2">
+                  <div className="flex flex-col gap-5 min-w-0">
+                    <div className="flex flex-col gap-2 min-w-0">
                       <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
                         {doc.type === 'vehicle' ? 'Plate Number' : 'ID Number'}
                       </label>
-                        <div className="relative">
+                        <div className="relative min-w-0">
                           {isEditing ? (
                             <input 
                               type="text"
@@ -343,43 +353,43 @@ export default function DocumentsTab({ country }) {
                                 if (doc.type === 'vehicle') setTempData(prev => ({ ...prev, plate: val }));
                                 else setTempData(prev => ({ ...prev, number: val }));
                               }}
-                              className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 border border-emerald-400/30 rounded-2xl px-5 py-4 font-black text-white outline-none focus:ring-2 focus:ring-emerald-300 transition-all shadow-lg shadow-emerald-900/10"
+                              className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 border border-emerald-400/30 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white outline-none focus:ring-2 focus:ring-emerald-300 transition-all shadow-lg shadow-emerald-900/10 box-border"
                             />
                           ) : (
-                            <div className={`w-full bg-gradient-to-r from-emerald-600/90 to-emerald-500/90 border border-white/20 rounded-2xl px-5 py-4 font-black text-white flex items-center justify-between shadow-lg shadow-emerald-900/5 ${!isViewed ? 'blur-md' : ''}`}>
+                            <div className={`w-full bg-gradient-to-r from-emerald-600/90 to-emerald-500/90 border border-white/20 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white flex items-center justify-between shadow-lg shadow-emerald-900/5 ${!isViewed ? 'blur-md' : ''} box-border`}>
                               <span>{isViewed ? (doc.type === 'vehicle' ? docData.plate : docData.number) : '••••••••••••'}</span>
                             </div>
                           )}
                         </div>
                     </div>
 
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col gap-2 min-w-0">
                       <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Expiry Date</label>
                       {isEditing ? (
                         <input 
                           type="date"
                           value={tempData.expiry}
                           onChange={(e) => setTempData(prev => ({ ...prev, expiry: e.target.value }))}
-                          className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 border border-emerald-400/30 rounded-2xl px-5 py-4 font-black text-white outline-none focus:ring-2 focus:ring-emerald-300 transition-all shadow-lg shadow-emerald-900/10"
+                          className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 border border-emerald-400/30 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white outline-none focus:ring-2 focus:ring-emerald-300 transition-all shadow-lg shadow-emerald-900/10 box-border"
                         />
                       ) : (
-                        <div className={`w-full bg-gradient-to-r from-emerald-600/90 to-emerald-500/90 border border-white/20 rounded-2xl px-5 py-4 font-black text-white shadow-lg shadow-emerald-900/5 ${!isViewed ? 'blur-md' : ''}`}>
+                        <div className={`w-full bg-gradient-to-r from-emerald-600/90 to-emerald-500/90 border border-white/20 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 font-black text-sm sm:text-base text-white flex items-center justify-between shadow-lg shadow-emerald-900/5 ${!isViewed ? 'blur-md' : ''} box-border`}>
                           {isViewed ? (docData.expiry || 'NOT SET') : '••••••••••••'}
                         </div>
                       )}
                     </div>
 
                     {isEditing && (
-                      <div className="flex gap-3 mt-2">
+                      <div className="flex gap-3 mt-2 min-w-0">
                         <button 
                           onClick={() => saveEdit(doc.id)}
-                          className="flex-1 bg-white text-emerald-600 py-4 rounded-2xl font-black text-xs flex items-center justify-center gap-3 hover:bg-emerald-50 transition-all shadow-xl shadow-emerald-900/10 border border-emerald-100"
+                          className="flex-1 bg-white text-emerald-600 py-3.5 sm:py-4 rounded-2xl font-black text-xs flex items-center justify-center gap-3 hover:bg-emerald-50 transition-all shadow-xl shadow-emerald-900/10 border border-emerald-100 min-w-0"
                         >
                           <Check className="w-5 h-5" /> SAVE
                         </button>
                         <button 
                           onClick={cancelEdit}
-                          className="px-6 py-4 bg-emerald-500/10 text-white rounded-2xl font-black text-xs hover:bg-emerald-500/20 transition-colors border border-white/20"
+                          className="px-5 sm:px-6 py-3.5 sm:py-4 bg-emerald-500/10 text-white rounded-2xl font-black text-xs hover:bg-emerald-500/20 transition-colors border border-white/20"
                         >
                           <X className="w-5 h-5" />
                         </button>
@@ -390,6 +400,16 @@ export default function DocumentsTab({ country }) {
               );
             })}
           </div>
+
+          {activeDocs.length > 1 && (
+            <div className="flex items-center justify-center gap-3 mt-6 lg:hidden animate-fade-in">
+              <div className="h-[1px] w-8 bg-gradient-to-r from-transparent to-brand/30" />
+              <p className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2">
+                Swipe for more
+              </p>
+              <div className="h-[1px] w-8 bg-gradient-to-l from-transparent to-brand/30" />
+            </div>
+          )}
       </div>
 
         <div className="flex items-center justify-center gap-3 py-2 opacity-30">

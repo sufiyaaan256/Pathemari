@@ -61,11 +61,14 @@ export default function MobileNav() {
   }, []);
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-[99999] px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pointer-events-none flex justify-center">
-      <div className="glass !p-1.5 !rounded-full shadow-2xl shadow-black/5 border-white/20 dark:border-white/10 overflow-hidden pointer-events-auto w-full max-w-md backdrop-blur-3xl bg-white/70 dark:bg-slate-900/70">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-[99999] px-6 pb-8 pointer-events-none flex justify-center animate-fade-in-up">
+      <div className="glass !p-2 shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-white/30 dark:border-white/10 pointer-events-auto w-full max-w-[400px] backdrop-blur-3xl bg-white/80 dark:bg-slate-900/80 !rounded-[2.5rem] relative overflow-hidden">
+        {/* Subtle scroll indicator glow */}
+        <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white/20 dark:from-black/20 to-transparent pointer-events-none z-10" />
+        
         <div 
           ref={scrollRef}
-          className="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth px-2 py-1"
+          className="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth px-2 py-0.5 relative z-0"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -75,14 +78,17 @@ export default function MobileNav() {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-full transition-all duration-500 whitespace-nowrap flex-shrink-0 ${
+                className={`flex items-center gap-2.5 px-5 py-3 rounded-full transition-all duration-500 whitespace-nowrap flex-shrink-0 relative ${
                   isActive 
-                    ? 'text-brand bg-brand/10' 
-                    : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50'
+                    ? 'text-brand bg-brand/10 shadow-sm' 
+                    : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/30'
                 }`}
               >
-                <Icon className={`w-4 h-4 transition-transform duration-500 ${isActive ? 'scale-110 stroke-[2.5px]' : 'scale-100 opacity-60'}`} />
-                <span className={`text-[10px] font-black uppercase tracking-wider transition-all duration-500 ${isActive ? 'opacity-100' : 'opacity-40'}`}>
+                {isActive && (
+                  <div className="absolute inset-0 bg-brand/5 rounded-full animate-pulse" />
+                )}
+                <Icon className={`w-4 h-4 transition-all duration-500 relative z-10 ${isActive ? 'scale-110 stroke-[2.5px] text-brand' : 'scale-100 opacity-60'}`} />
+                <span className={`text-[10px] font-black uppercase tracking-widest transition-all duration-500 relative z-10 ${isActive ? 'opacity-100' : 'opacity-40'}`}>
                   {item.label}
                 </span>
               </button>
