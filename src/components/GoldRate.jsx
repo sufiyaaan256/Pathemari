@@ -199,7 +199,7 @@ export default function GoldRate({ country }) {
         </div>
         <div className="flex items-center gap-3">
           <button 
-            onClick={() => handleShare(shareRef, `pathemari-gold-${new Date().toISOString().split('T')[0]}`, `Live gold rates of ${country.name} and Kerala.\n\nFor more live updates, exchange rates, and gold rates check out pathemari on pathemari.vercel.app`)}
+            onClick={() => handleShare(shareRef, `pathemari-gold-${new Date().toISOString().split('T')[0]}`, `Live gold rates of ${country.name} and Kerala.\n\nFor more live updates, exchange rates, and gold rates check out pathemari on https://pathemari.vercel.app`)}
             disabled={isSharing || loading}
             className="p-2 hover:bg-brand/10 rounded-full transition-colors text-brand disabled:opacity-50"
             title="Share Gold Pulse"

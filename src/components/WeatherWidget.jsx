@@ -160,7 +160,7 @@ export default function WeatherWidget({ country, city, district }) {
         </h3>
         <div className="flex items-center gap-2">
           <button 
-            onClick={() => handleShare(shareRef, `pathemari-weather-${city.toLowerCase()}`, `Live weather of ${country.name} and ${district}, Kerala.\n\nFor more live updates, exchange rates, and gold rates check out pathemari on pathemari.vercel.app`)}
+            onClick={() => handleShare(shareRef, `pathemari-weather-${city.toLowerCase()}`, `Live weather of ${country.name} and ${district}, Kerala.\n\nFor more live updates, exchange rates, and gold rates check out pathemari on https://pathemari.vercel.app`)}
             disabled={isSharing || refreshing || weather.loading}
             className="p-2 hover:bg-brand/10 rounded-full transition-all text-brand disabled:opacity-50"
             title="Share Weather Pulse"
