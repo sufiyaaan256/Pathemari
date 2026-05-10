@@ -99,7 +99,7 @@ export default function RateCard({ country }) {
         </div>
         <div className="flex items-center gap-2">
           <button 
-            onClick={() => handleShare(shareRef, `pathemari-exchange-${country.id}`)}
+            onClick={() => handleShare(shareRef, `pathemari-exchange-${country.id}`, `Live exchange rates of ${country.name} and Kerala.\n\nFor more live updates, exchange rates, and gold rates check out pathemari on pathemari.vercel.app`)}
             disabled={isSharing || loading}
             className="p-2 hover:bg-brand/10 rounded-full transition-colors text-brand disabled:opacity-50"
             title="Share Rate Card"

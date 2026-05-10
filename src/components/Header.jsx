@@ -1,4 +1,4 @@
-import { Sailboat, Sun, Moon, Languages } from 'lucide-react';
+import { Sun, Moon, Languages } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Header({ scrolled, location, times, isDarkMode, setIsDarkMode }) {
@@ -12,9 +12,7 @@ export default function Header({ scrolled, location, times, isDarkMode, setIsDar
     }`}>
       <div className="container mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
         <div className="flex items-center gap-3 sm:gap-4 animate-fade-in-up">
-          <div className="bg-gradient-to-br from-brand to-emerald-600 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl shadow-xl shadow-brand/20 ring-4 ring-brand/5 shrink-0">
-            <Sailboat className="w-5 h-5 sm:w-7 sm:h-7 text-white" />
-          </div>
+          <img src="/icons/icon-512.png" alt="Pathemari Logo" className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 drop-shadow-xl rounded-xl sm:rounded-2xl object-cover" />
           <h1 className="text-lg sm:text-2xl font-black leading-none tracking-tighter whitespace-nowrap">{t('header.title')}</h1>
         </div>
         

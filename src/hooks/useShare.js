@@ -6,12 +6,14 @@ export const useShare = () => {
   const [shareImage, setShareImage] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [currentFileName, setCurrentFileName] = useState('');
+  const [currentShareText, setCurrentShareText] = useState('');
 
-  const handleShare = async (cardRef, filename = 'pathemari-share') => {
+  const handleShare = async (cardRef, filename = 'pathemari-share', shareText = '') => {
     if (!cardRef.current) return;
 
     setIsSharing(true);
     setCurrentFileName(filename);
+    setCurrentShareText(shareText);
     try {
       const canvas = await html2canvas(cardRef.current, {
         scale: 1,
@@ -42,8 +44,14 @@ export const useShare = () => {
       const blob = await response.blob();
       const file = new File([blob], `${currentFileName}.jpg`, { type: 'image/jpeg' });
 
+      const shareData = {
+        files: [file],
+        title: 'Pathemari',
+        text: currentShareText
+      };
+
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'Pathemari' });
+        await navigator.share(shareData);
       } else {
         downloadImage();
       }
