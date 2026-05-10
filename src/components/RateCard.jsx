@@ -1,6 +1,9 @@
-import { useState, useEffect, useCallback } from 'react';
-import { TrendingUp, ArrowRightLeft, RefreshCw, Loader2 } from 'lucide-react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { TrendingUp, ArrowRightLeft, RefreshCw, Loader2, Share2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useShare } from '../hooks/useShare';
+import ExchangeShareCard from './share/ExchangeShareCard';
+import ShareModal from './share/ShareModal';
 
 export default function RateCard({ country }) {
   const { t } = useLanguage();
@@ -9,6 +12,17 @@ export default function RateCard({ country }) {
   const [loading, setLoading] = useState(true);
   const [lastUpdated, setLastUpdated] = useState(null);
   const [isReverse, setIsReverse] = useState(false);
+  
+  const shareRef = useRef(null);
+  const { 
+    handleShare, 
+    isSharing, 
+    showModal, 
+    setShowModal, 
+    shareImage,
+    performNativeShare,
+    downloadImage 
+  } = useShare();
 
   const fetchRate = useCallback(async () => {
     await Promise.resolve();
@@ -83,12 +97,22 @@ export default function RateCard({ country }) {
             </div>
           </div>
         </div>
-        <button 
-          onClick={fetchRate}
-          className="p-2 hover:bg-brand/5 rounded-full transition-colors text-brand"
-        >
-          {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <RefreshCw className="w-5 h-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <button 
+            onClick={() => handleShare(shareRef, `pathemari-exchange-${country.id}`)}
+            disabled={isSharing || loading}
+            className="p-2 hover:bg-brand/10 rounded-full transition-colors text-brand disabled:opacity-50"
+            title="Share Rate Card"
+          >
+            {isSharing ? <Loader2 className="w-5 h-5 animate-spin" /> : <Share2 className="w-5 h-5" />}
+          </button>
+          <button 
+            onClick={fetchRate}
+            className="p-2 hover:bg-brand/5 rounded-full transition-colors text-brand"
+          >
+            {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <RefreshCw className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       <div className="flex-1 flex flex-col gap-6">
@@ -146,6 +170,30 @@ export default function RateCard({ country }) {
           </div>
         </div>
       </div>
+
+      {/* Hidden Share Card */}
+      <ExchangeShareCard 
+        ref={shareRef} 
+        country={country} 
+        rate={rate?.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} 
+        change={0.02} 
+      />
+
+      {/* Share Modal */}
+      {showModal && (
+        <ShareModal 
+          imageUrl={shareImage}
+          onClose={() => setShowModal(false)}
+          onShare={() => {
+            performNativeShare();
+            setShowModal(false);
+          }}
+          onDownload={() => {
+            downloadImage();
+            setShowModal(false);
+          }}
+        />
+      )}
     </div>
   );
 }

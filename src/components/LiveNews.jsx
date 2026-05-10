@@ -162,7 +162,7 @@ export default function LiveNews() {
         <ChevronRight className="w-4 h-4 text-brand animate-pulse" />
       </div>
 
-      <style jsx>{`
+      <style>{`
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .text-main { color: var(--text-main); }

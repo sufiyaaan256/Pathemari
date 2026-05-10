@@ -1,12 +1,26 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Coins, TrendingUp, TrendingDown, Clock, Globe2, MapPin, Loader2, Info } from 'lucide-react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { Coins, TrendingUp, TrendingDown, Clock, Globe2, MapPin, Loader2, Info, Share2, RefreshCw } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useShare } from '../hooks/useShare';
+import GoldShareCard from './share/GoldShareCard';
+import ShareModal from './share/ShareModal';
 
 export default function GoldRate({ country }) {
   const { t } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
+  
+  const shareRef = useRef(null);
+  const { 
+    handleShare, 
+    isSharing, 
+    showModal, 
+    setShowModal, 
+    shareImage,
+    performNativeShare,
+    downloadImage 
+  } = useShare();
 
   const fetchGoldRates = useCallback(async () => {
     setLoading(true);
@@ -183,16 +197,22 @@ export default function GoldRate({ country }) {
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-4 text-[10px] font-black text-brand/40 uppercase tracking-[0.2em]">
-          <div className="flex items-center gap-2">
-            <Clock className="w-3.5 h-3.5" />
-            <span>Updated {data?.updated}</span>
-          </div>
-          <div className="w-px h-4 bg-brand/10" />
-          <div className="flex items-center gap-2">
-            <Info className="w-3.5 h-3.5" />
-            <span>Source: Gold-API & LBMA</span>
-          </div>
+        <div className="flex items-center gap-3">
+          <button 
+            onClick={() => handleShare(shareRef, `pathemari-gold-${new Date().toISOString().split('T')[0]}`)}
+            disabled={isSharing || loading}
+            className="p-2 hover:bg-brand/10 rounded-full transition-colors text-brand disabled:opacity-50"
+            title="Share Gold Pulse"
+          >
+            {isSharing ? <Loader2 className="w-5 h-5 animate-spin" /> : <Share2 className="w-5 h-5" />}
+          </button>
+          <button 
+            onClick={fetchGoldRates}
+            className="p-2 hover:bg-brand/10 rounded-full transition-colors text-brand"
+            title="Refresh Rates"
+          >
+            {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <RefreshCw className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
@@ -211,10 +231,45 @@ export default function GoldRate({ country }) {
           isLocal={false} 
         />
       </div>
-
       <p className="text-[9px] font-bold opacity-30 text-center uppercase tracking-widest italic">
         * {t('gold.disclaimer')}
       </p>
+
+      {/* Hidden Share Card */}
+      {data && (
+        <GoldShareCard 
+          ref={shareRef} 
+          country={country} 
+          goldRates={{
+            abroad: {
+              gold24: data.local.today['24k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 }),
+              gold22: data.local.today['22k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 }),
+              gold18: data.local.today['18k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 })
+            },
+            kerala: {
+              gold24: data.kerala.today['24k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 }),
+              gold22: data.kerala.today['22k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 }),
+              gold18: data.kerala.today['18k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 })
+            }
+          }} 
+        />
+      )}
+
+      {/* Share Modal */}
+      {showModal && (
+        <ShareModal 
+          imageUrl={shareImage}
+          onClose={() => setShowModal(false)}
+          onShare={() => {
+            performNativeShare();
+            setShowModal(false);
+          }}
+          onDownload={() => {
+            downloadImage();
+            setShowModal(false);
+          }}
+        />
+      )}
     </div>
   );
 }

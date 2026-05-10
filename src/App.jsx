@@ -20,10 +20,20 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 
 function App() {
-  const [location, setLocation] = useState({
-    country: JSON.parse(localStorage.getItem('gulfMalayali_country')) || { id: 'uae', name: 'UAE', flag: '🇦🇪', currency: 'AED', currencyName: 'UAE Dirham', cities: ['Dubai'], timezone: 'Asia/Dubai', coords: { lat: 25.2048, lon: 55.2708 } },
-    city: localStorage.getItem('gulfMalayali_city') || 'Dubai',
-    district: localStorage.getItem('gulfMalayali_district') || 'Thrissur'
+  const [location, setLocation] = useState(() => {
+    let savedCountry;
+    try {
+      const saved = localStorage.getItem('gulfMalayali_country');
+      if (saved) savedCountry = JSON.parse(saved);
+    } catch (e) {
+      console.error('Pravasi: Error parsing country from localStorage', e);
+    }
+
+    return {
+      country: savedCountry || { id: 'uae', name: 'UAE', flag: '🇦🇪', currency: 'AED', currencyName: 'UAE Dirham', cities: ['Dubai'], timezone: 'Asia/Dubai', coords: { lat: 25.2048, lon: 55.2708 } },
+      city: localStorage.getItem('gulfMalayali_city') || 'Dubai',
+      district: localStorage.getItem('gulfMalayali_district') || 'Thrissur'
+    };
   });
 
   const [isDarkMode, setIsDarkMode] = useState(() => {

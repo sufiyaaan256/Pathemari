@@ -1,7 +1,10 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Cloud, Sun, CloudRain, Wind, Droplets, SunDim, RefreshCw, Loader2, CloudLightning, Waves } from 'lucide-react';
+import { Cloud, Sun, CloudRain, Wind, Droplets, SunDim, RefreshCw, Loader2, CloudLightning, Waves, Share2 } from 'lucide-react';
 import { DISTRICT_COORDS } from '../constants';
+import { useShare } from '../hooks/useShare';
+import WeatherShareCard from './share/WeatherShareCard';
+import ShareModal from './share/ShareModal';
 
 const getWeatherIcon = (code) => {
   if (code === 0) return <Sun className="w-10 h-10 text-amber-500 animate-spin-slow" />;
@@ -74,6 +77,17 @@ export default function WeatherWidget({ country, city, district }) {
   const { t } = useLanguage();
   const [weather, setWeather] = useState({ abroad: null, kerala: null, loading: true });
   const [refreshing, setRefreshing] = useState(false);
+  
+  const shareRef = useRef(null);
+  const { 
+    handleShare, 
+    isSharing, 
+    showModal, 
+    setShowModal, 
+    shareImage,
+    performNativeShare,
+    downloadImage 
+  } = useShare();
 
   const fetchWeather = useCallback(async (lat, lon) => {
     if (lat === undefined || lon === undefined) return null;
@@ -144,13 +158,24 @@ export default function WeatherWidget({ country, city, district }) {
             <div className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse delay-75" />
           </div>
         </h3>
-        <button 
-          onClick={() => getAllWeather(true)}
-          disabled={refreshing || weather.loading}
-          className="p-2 hover:bg-brand/10 rounded-full transition-all text-brand disabled:opacity-50"
-        >
-          {refreshing ? <Loader2 className="w-5 h-5 animate-spin" /> : <RefreshCw className="w-5 h-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <button 
+            onClick={() => handleShare(shareRef, `pathemari-weather-${city.toLowerCase()}`)}
+            disabled={isSharing || refreshing || weather.loading}
+            className="p-2 hover:bg-brand/10 rounded-full transition-all text-brand disabled:opacity-50"
+            title="Share Weather Pulse"
+          >
+            {isSharing ? <Loader2 className="w-5 h-5 animate-spin" /> : <Share2 className="w-5 h-5" />}
+          </button>
+          <button 
+            onClick={() => getAllWeather(true)}
+            disabled={refreshing || weather.loading}
+            className="p-2 hover:bg-brand/10 rounded-full transition-all text-brand disabled:opacity-50"
+            title="Refresh Weather"
+          >
+            {refreshing ? <Loader2 className="w-5 h-5 animate-spin" /> : <RefreshCw className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       <div className="flex-1 flex flex-col lg:flex-row gap-6 min-w-0">
@@ -170,6 +195,36 @@ export default function WeatherWidget({ country, city, district }) {
           t={t}
         />
       </div>
+
+      {/* Hidden Share Card */}
+      {!weather.loading && weather.abroad && weather.kerala && (
+        <WeatherShareCard 
+          ref={shareRef}
+          country={country}
+          city={city}
+          district={district}
+          weatherData={{
+            abroad: weather.abroad,
+            kerala: weather.kerala
+          }}
+        />
+      )}
+
+      {/* Share Modal */}
+      {showModal && (
+        <ShareModal 
+          imageUrl={shareImage}
+          onClose={() => setShowModal(false)}
+          onShare={() => {
+            performNativeShare();
+            setShowModal(false);
+          }}
+          onDownload={() => {
+            downloadImage();
+            setShowModal(false);
+          }}
+        />
+      )}
     </div>
   );
 }

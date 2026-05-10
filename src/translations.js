@@ -89,6 +89,10 @@ export const TRANSLATIONS = {
     'footer.subtitle': 'Gulf Malayali Pulse',
     'footer.built': 'Built for the Pravasi community.',
     'footer.rights': 'All rights reserved.',
+    'share.ready': 'Your Share Card is Ready!',
+    'share.subtitle': 'Share this update with your friends and family.',
+    'share.action': 'Share Now',
+    'share.download': 'Download',
   },
   ml: {
     // Header
@@ -180,6 +184,10 @@ export const TRANSLATIONS = {
     'footer.subtitle': 'ഗൾഫ് മലയാളി ഡാഷ്ബോർഡ്',
     'footer.built': 'പ്രവാസി സമൂഹത്തിനായി നിർമ്മിച്ചത്.',
     'footer.rights': 'എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.',
+    'share.ready': 'നിങ്ങളുടെ ഷെയർ കാർഡ് തയ്യാർ!',
+    'share.subtitle': 'ഇത് നിങ്ങളുടെ സുഹൃത്തുക്കൾക്കും കുടുംബാംഗങ്ങൾക്കും അയക്കുക.',
+    'share.action': 'ഷെയർ ചെയ്യുക',
+    'share.download': 'ഡൗൺലോഡ്',
   }
 };
 
