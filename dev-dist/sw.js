@@ -78,11 +78,12 @@ define(['./workbox-f7a01684'], (function (workbox) { 'use strict';
    */
   workbox.precacheAndRoute([{
     "url": "index.html",
-    "revision": "0.b8csg7rg7po"
+    "revision": "0.l0absr8o648"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
-    allowlist: [/^\/$/]
+    allowlist: [/^\/$/],
+    denylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/, /^\/google.*\.html$/]
   }));
   workbox.registerRoute(/^https:\/\/api\.exchangerate-api\.com/, new workbox.StaleWhileRevalidate({
     "cacheName": "exchange-rate-cache",

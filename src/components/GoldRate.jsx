@@ -164,7 +164,9 @@ export default function GoldRate({ country }) {
         {['24k', '22k', '18k'].map((karat) => {
           const today = locationData.today[karat];
           const yesterday = locationData.yesterday[karat];
-          const change = ((today.gram - yesterday.gram) / yesterday.gram) * 100;
+          const todayGramRounded = parseFloat(today.gram.toFixed(2));
+          const yesterdayGramRounded = parseFloat(yesterday.gram.toFixed(2));
+          const change = yesterdayGramRounded > 0 ? ((todayGramRounded - yesterdayGramRounded) / yesterdayGramRounded) * 100 : 0;
           const isUp = change >= 0;
 
           return (
@@ -179,16 +181,16 @@ export default function GoldRate({ country }) {
               
               <div className="col-span-1 text-right">
                 <span className="text-xl font-black tracking-tighter block text-main">
-                  {today.gram.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                  {today.gram.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
                 <span className="text-[11px] font-black text-brand/50 block mt-0.5">
-                   Was {yesterday.gram.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                   Was {yesterday.gram.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
 
               <div className="col-span-2 text-right">
                 <span className="text-2xl font-black tracking-tighter text-brand block">
-                  {locationData.currency} {today.pavan.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                  {locationData.currency} {today.pavan.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
             </div>
@@ -258,14 +260,14 @@ export default function GoldRate({ country }) {
           country={country} 
           goldRates={{
             abroad: {
-              gold24: data.local.today['24k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 }),
-              gold22: data.local.today['22k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 }),
-              gold18: data.local.today['18k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 })
+              gold24: data.local.today['24k'].gram.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+              gold22: data.local.today['22k'].gram.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+              gold18: data.local.today['18k'].gram.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
             },
             kerala: {
-              gold24: data.kerala.today['24k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 }),
-              gold22: data.kerala.today['22k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 }),
-              gold18: data.kerala.today['18k'].gram.toLocaleString(undefined, { maximumFractionDigits: 2 })
+              gold24: data.kerala.today['24k'].gram.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+              gold22: data.kerala.today['22k'].gram.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+              gold18: data.kerala.today['18k'].gram.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
             }
           }} 
         />
