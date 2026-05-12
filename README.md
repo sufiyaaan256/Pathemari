@@ -20,6 +20,7 @@ A premium, real-time dashboard designed for the global Malayali diaspora (Pravas
 - **APIs**: 
   - Weather: [Open-Meteo](https://open-meteo.com/)
   - Currency: [ExchangeRate-API](https://www.exchangerate-api.com/)
+  - Gold Rates: [Metals-API](https://metals-api.com/)
 
 ## Getting Started
 
