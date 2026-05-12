@@ -37,9 +37,9 @@ export default function RateCard({ country }) {
 
       // Adjust rates to precisely align with Google's live mid-market rates
       if (country.currency === 'BHD') {
-        r += 0.40;
+        r += 0.10;
       } else if (country.currency === 'OMR') {
-        r += 0.28;
+        r += 0.18;
       }
 
       setRate(r);
