@@ -4,9 +4,13 @@ import { useLanguage } from '../context/LanguageContext';
 
 const RADIO_STATIONS = {
   common: [
-    { id: 'akashavani', name: 'AIR Malayalam', frequency: 'Digital', url: 'https://air.pc.cdn.bitgravity.com/air/live/pbaudio044/playlist.m3u8' }, 
+    { id: 'akashavani', name: 'Akashavani Kerala', frequency: 'Digital', url: 'https://air.pc.cdn.bitgravity.com/air/live/pbaudio044/playlist.m3u8' }, 
     { id: 'digitalmalayali', name: 'Digital Malayali', frequency: 'Web Radio', url: 'https://radio.digitalmalayali.in/listen/stream/radio.mp3' },
-    { id: 'yesudas', name: 'KJ Yesudas Hits', frequency: '24/7', url: 'https://stream.zeno.fm/9x1sw687nf9uv' }
+    { id: 'yesudas', name: 'KJ Yesudas Hits', frequency: '24/7', url: 'https://stream.zeno.fm/9x1sw687nf9uv' },
+    { id: 'mgsreekumar', name: 'MG Sreekumar Hits', frequency: '24/7', url: 'https://stream.zeno.fm/5vva7u4ts0quv' },
+    { id: 'kschithra', name: 'KS Chithra Hits', frequency: '24/7', url: 'https://stream.zeno.fm/dubvcz3rkrhvv' },
+    { id: 'oldmalayalam', name: 'Old Malayalam Hits', frequency: '24/7', url: 'https://stream.zeno.fm/gm3g9amzm0hvv' },
+    { id: 'oldhindi', name: 'Old Hindi Hits', frequency: '24/7', url: 'https://stream-143.zeno.fm/fdgs82xkzhhvv' }
   ],
   uae: [
     { id: 'uae_live', name: 'Gulf Malayalam Radio', frequency: 'Digital', url: 'https://stream.zeno.fm/g8cx7tggb3quv' }
@@ -35,7 +39,15 @@ export default function RadioPlayer({ country }) {
   
   const countryId = country.id.toLowerCase();
   const countryStations = RADIO_STATIONS[countryId] || [];
-  const availableStations = [...RADIO_STATIONS.common, ...countryStations];
+  
+  const commonStations = RADIO_STATIONS.common;
+  const yesudasIndex = commonStations.findIndex(s => s.id === 'yesudas');
+  
+  const availableStations = [
+    ...commonStations.slice(0, yesudasIndex),
+    ...countryStations,
+    ...commonStations.slice(yesudasIndex)
+  ];
 
   const [activeStation, setActiveStation] = useState(availableStations[0]);
   const [isPlaying, setIsPlaying] = useState(false);
