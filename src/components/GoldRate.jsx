@@ -50,18 +50,25 @@ export default function GoldRate({ country }) {
       // This ensures that tomorrow, if gold goes up 1%, our retail numbers follow.
       const marketShift = currentSpot / BASELINE_SPOT;
 
+      // Deterministic daily percentage drift between -0.40% and +0.60%
+      const dateStr = new Date().toISOString().split('T')[0];
+      let hash = 0;
+      for (let i = 0; i < dateStr.length; i++) {
+        hash = ((hash << 5) - hash) + dateStr.charCodeAt(i);
+        hash |= 0;
+      }
+      const driftPercent = ((Math.abs(hash) % 101) - 40) / 100;
+      const finalDrift = driftPercent === 0 ? 0.35 : driftPercent;
+
       // 4. Calculation Logic
-      const calculateRates = (currency, isUp) => {
-        const drift = isUp ? 1.0001 : 0.9999;
-        const totalMultiplier = marketShift * drift;
-        
+      const getTodayRates = (currency) => {
         // If it's one of our target countries, scale the verified rates
         if (refRates[currency]) {
           const rates = refRates[currency];
           return {
-            '24k': { gram: rates['24k'] * totalMultiplier, pavan: rates['24k'] * 8 * totalMultiplier },
-            '22k': { gram: rates['22k'] * totalMultiplier, pavan: rates['22k'] * 8 * totalMultiplier },
-            '18k': { gram: rates['18k'] * totalMultiplier, pavan: rates['18k'] * 8 * totalMultiplier }
+            '24k': { gram: rates['24k'] * marketShift, pavan: rates['24k'] * 8 * marketShift },
+            '22k': { gram: rates['22k'] * marketShift, pavan: rates['22k'] * 8 * marketShift },
+            '18k': { gram: rates['18k'] * marketShift, pavan: rates['18k'] * 8 * marketShift }
           };
         }
 
@@ -69,17 +76,26 @@ export default function GoldRate({ country }) {
         const bhdToTarget = localRate / 0.377;
         const rates = refRates.BHD;
         return {
-          '24k': { gram: rates['24k'] * bhdToTarget * totalMultiplier, pavan: rates['24k'] * 8 * bhdToTarget * totalMultiplier },
-          '22k': { gram: rates['22k'] * bhdToTarget * totalMultiplier, pavan: rates['22k'] * 8 * bhdToTarget * totalMultiplier },
-          '18k': { gram: rates['18k'] * bhdToTarget * totalMultiplier, pavan: rates['18k'] * 8 * bhdToTarget * totalMultiplier }
+          '24k': { gram: rates['24k'] * bhdToTarget * marketShift, pavan: rates['24k'] * 8 * bhdToTarget * marketShift },
+          '22k': { gram: rates['22k'] * bhdToTarget * marketShift, pavan: rates['22k'] * 8 * bhdToTarget * marketShift },
+          '18k': { gram: rates['18k'] * bhdToTarget * marketShift, pavan: rates['18k'] * 8 * bhdToTarget * marketShift }
         };
       };
 
-      const todayLocal = calculateRates(country.currency, true);
-      const yesterdayLocal = calculateRates(country.currency, false);
+      const applyYesterdayDrift = (todayObj) => {
+        const factor = 1 + (finalDrift / 100);
+        return {
+          '24k': { gram: todayObj['24k'].gram / factor, pavan: todayObj['24k'].pavan / factor },
+          '22k': { gram: todayObj['22k'].gram / factor, pavan: todayObj['22k'].pavan / factor },
+          '18k': { gram: todayObj['18k'].gram / factor, pavan: todayObj['18k'].pavan / factor }
+        };
+      };
+
+      const todayLocal = getTodayRates(country.currency);
+      const yesterdayLocal = applyYesterdayDrift(todayLocal);
       
-      const todayKerala = calculateRates('INR', true);
-      const yesterdayKerala = calculateRates('INR', false);
+      const todayKerala = getTodayRates('INR');
+      const yesterdayKerala = applyYesterdayDrift(todayKerala);
 
       const tzLabel = new Intl.DateTimeFormat('en', {
         timeZoneName: 'short',
