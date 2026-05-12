@@ -7,7 +7,6 @@ const RADIO_STATIONS = {
     { id: 'akashavani', name: 'Akashavani Kerala', frequency: 'Digital', url: 'https://air.pc.cdn.bitgravity.com/air/live/pbaudio044/playlist.m3u8' }, 
     { id: 'digitalmalayali', name: 'Digital Malayali', frequency: 'Web Radio', url: 'https://radio.digitalmalayali.in/listen/stream/radio.mp3' },
     { id: 'yesudas', name: 'KJ Yesudas Hits', frequency: '24/7', url: 'https://stream.zeno.fm/9x1sw687nf9uv' },
-    { id: 'mgsreekumar', name: 'MG Sreekumar Hits', frequency: '24/7', url: 'https://stream.zeno.fm/5vva7u4ts0quv' },
     { id: 'kschithra', name: 'KS Chithra Hits', frequency: '24/7', url: 'https://stream.zeno.fm/dubvcz3rkrhvv' },
     { id: 'oldmalayalam', name: 'Old Malayalam Hits', frequency: '24/7', url: 'https://stream.zeno.fm/gm3g9amzm0hvv' },
     { id: 'oldhindi', name: 'Old Hindi Hits', frequency: '24/7', url: 'https://stream-143.zeno.fm/fdgs82xkzhhvv' }
