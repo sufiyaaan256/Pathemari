@@ -41,6 +41,7 @@ export default defineConfig({
         ]
       },
       workbox: {
+        navigateFallbackDenylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/, /^\/google.*\.html$/],
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,webmanifest,jpg}'],
         runtimeCaching: [
           {
